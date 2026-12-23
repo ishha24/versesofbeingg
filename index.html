@@ -533,6 +533,8 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
 }, { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+/* Safety net: make every section visible even if scroll-reveal does not fire */
+setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 2500);
 </script>
 </body>
 </html>
