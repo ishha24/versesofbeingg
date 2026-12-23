@@ -120,7 +120,7 @@ section{position:relative;padding:120px 6vw}
 #buy{background:radial-gradient(ellipse at 50% 0%,rgba(251,231,176,.14),transparent 60%),linear-gradient(180deg,#0d0a06,#16110a 50%,#0d0a06);text-align:center;border-top:1px solid rgba(217,183,122,.25);border-bottom:1px solid rgba(217,183,122,.25)}
 #buy h2{font-size:clamp(2.4rem,6vw,4.2rem)}
 .buy-sub{font-size:1.1rem;color:var(--beige);letter-spacing:.06em;margin-top:-10px}
-.buy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:28px;justify-content:center;margin:52px auto 0}
+.buy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:28px;justify-content:center;margin:52px auto 0}
 .buy-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:200px;padding:40px 28px;border:1px solid rgba(251,231,176,.6);background:linear-gradient(160deg,rgba(251,231,176,.14),rgba(8,7,6,.7));box-shadow:0 0 34px rgba(217,183,122,.25),inset 0 0 22px rgba(217,183,122,.08);transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s,background .5s}
 .buy-card:hover{transform:translateY(-6px);box-shadow:0 0 50px rgba(251,231,176,.5),inset 0 0 26px rgba(217,183,122,.15);background:linear-gradient(160deg,rgba(251,231,176,.22),rgba(8,7,6,.7))}
 .buy-store{font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:var(--gold-hi);text-shadow:0 0 14px rgba(217,183,122,.4)}
@@ -128,7 +128,8 @@ section{position:relative;padding:120px 6vw}
 .buy-cta{font-size:.8rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--warm-black);background:var(--gold);padding:12px 26px}
 .buy-card:hover .buy-cta{background:var(--gold-hi)}
 .buy-note{margin-top:34px;color:var(--grey);font-size:.9rem}
-@media(max-width:700px){.buy-grid{grid-template-columns:1fr}}
+@media(max-width:1000px){.buy-grid{grid-template-columns:repeat(2,minmax(0,300px))}}
+@media(max-width:620px){.buy-grid{grid-template-columns:1fr}}
 
 /* Countdown */
 #countdown{text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(217,183,122,.12),transparent 60%),linear-gradient(180deg,var(--warm-black),#1a140c 50%,var(--warm-black))}
@@ -216,8 +217,6 @@ footer .small a{color:var(--gold)}
     <li><a href="#top">Home</a></li>
     <li><a href="#collection">Collection</a></li>
     <li><a href="#buy">Buy Now</a></li>
-    <li><a href="#philosophy">Philosophy</a></li>
-    <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -267,6 +266,10 @@ footer .small a{color:var(--gold)}
         <span class="buy-store"><small>Available on</small>amazon.in</span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
+      <a class="buy-card" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
+        <span class="buy-store"><small>Available on</small>Flipkart</span>
+        <span class="buy-cta">Buy now &rarr;</span>
+      </a>
     </div>
     <p class="buy-note">Also available in print and ebook through the retailers above.</p>
   </div>
@@ -309,44 +312,6 @@ footer .small a{color:var(--gold)}
 
   <div id="chapters" class="reveal" style="margin-top:110px">
     <div class="chapters" id="chapterList"></div>
-  </div>
-
-  <p class="quote reveal">&ldquo;Perhaps what defines us is not everything we become, but everything that remains.&rdquo;</p>
-</section>
-
-<!-- Philosophy -->
-<section id="philosophy">
-  <div class="reveal">
-    <div class="eyebrow">Philosophy</div>
-    <h2>Beyond Words. Within Being.</h2>
-    <p>Verses of Beingg is a literary space exploring the complexities of existence, consciousness, identity, time, transformation and the human condition.</p>
-    <p>Its tone is philosophical, introspective and intellectually engaging. Each publication is an individual universe, and the collection brings those universes together.</p>
-  </div>
-</section>
-
-<!-- About the author -->
-<section id="about">
-  <div class="author">
-    <div class="portrait reveal" id="portrait">
-      <img src="isha-bhama.png" alt="Portrait of Isha Bhama">
-    </div>
-    <div class="reveal">
-      <div class="eyebrow">About the Author</div>
-      <h2>Isha Bhama</h2>
-      <div class="role">Writer. Observer. Seeker of Being.</div>
-      <p>Isha Bhama is a contemporary writer drawn to the complexities of human existence, the contradictions within us, and the quiet transformations that shape who we become.</p>
-      <p>Her debut philosophical literary work, <span class="gold-text">EMBERNESS: What Remains When Everything Changes</span>, brings together thirteen independent yet interconnected reflections on existence and the essence of being.</p>
-      <blockquote>
-        &ldquo;I have always been drawn to the things that cannot easily be explained: the contradictions we carry, the moments that change us, and the parts of ourselves that remain unseen.&rdquo;
-        <cite>&mdash; Isha Bhama</cite>
-      </blockquote>
-      <a class="btn ghost" href="#buy">Buy EMBERNESS</a>
-      <div class="social" style="margin-top:28px">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="LinkedIn">IN</a>
-        <a href="#" aria-label="X">X</a>
-      </div>
-    </div>
   </div>
 </section>
 
