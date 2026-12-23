@@ -112,6 +112,9 @@ section{position:relative;padding:120px 6vw}
 .btn:hover::after{animation:shimmerBtn 1.1s ease forwards}
 .btn:hover{background:var(--gold);color:var(--warm-black);box-shadow:0 0 34px rgba(251,231,176,.6)}
 .btn.ghost{border-color:var(--gold-deep);color:var(--beige)}
+.hero-buy{margin-top:40px;padding:18px 52px;font-size:.9rem;font-weight:600;background:linear-gradient(100deg,var(--gold-deep),var(--gold-hi) 50%,var(--gold-deep));background-size:200% 100%;color:var(--warm-black);border-color:var(--gold-hi);animation:goldSheen 5s linear infinite,goldPulse 3s ease-in-out infinite;opacity:0;animation-delay:2.4s,2.4s}
+.hero-buy:hover{color:var(--warm-black);background:var(--gold-hi)}
+.hero-buy{animation:reveal 1.6s 2.4s forwards,goldSheen 5s linear 4s infinite}
 
 /* ===== Buy Now ===== */
 #buy{background:radial-gradient(ellipse at 50% 0%,rgba(251,231,176,.14),transparent 60%),linear-gradient(180deg,#0d0a06,#16110a 50%,#0d0a06);text-align:center;border-top:1px solid rgba(217,183,122,.25);border-bottom:1px solid rgba(217,183,122,.25)}
@@ -225,6 +228,7 @@ footer .small a{color:var(--gold)}
   <img class="mark" src="ib-logo.png" alt="IB monogram">
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
+  <a class="btn hero-buy" href="#buy">Buy EMBERNESS</a>
   <a class="scroll" href="#collection" aria-label="Scroll down"></a>
 </header>
 
