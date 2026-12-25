@@ -13,11 +13,11 @@
   --bronze:#8c6b43; --gold:#d9b77a; --gold-hi:#fbe7b0; --gold-deep:#a9803f; --grey:#7d776f;
   --ink:#1d1a16; --ink-soft:#5b554c; --gold-ink:#8c6b43; --paper:#f6f1e7;
   /* gallery scene (dark default) */
-  --scene-ratio:16/9; --scene-bg:url("gallery-scene.jpg"); --podium:79%;
+  --scene-ratio:16/9; --scene-bg:url("assets/gallery-scene.jpg"); --podium:79%;
 }
 /* Light theme: switched on only while the "Yours in Secret" book is showing */
 body[data-theme="light"]{
-  --scene-ratio:1877/838; --scene-bg:url("gallery-white.png"); --podium:78%;
+  --scene-ratio:1877/838; --scene-bg:url("assets/gallery-white.png"); --podium:78%;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -115,7 +115,7 @@ section{position:relative;padding:120px 6vw}
 .info{max-width:680px;margin:40px auto 0;text-align:center}
 .info h3{font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:.06em;background:linear-gradient(100deg,var(--ivory),var(--gold-hi) 50%,var(--ivory));-webkit-background-clip:text;background-clip:text;color:transparent}
 .info .sub{font-size:1.1rem;color:var(--gold);letter-spacing:.06em;margin-top:6px;text-shadow:0 0 14px rgba(217,183,122,.35)}
-.info .author{color:var(--beige);margin-top:10px;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}\n.info .author{text-align:center;width:100%;justify-self:center;display:block}
+.info .author{display:block;width:100%;text-align:center;color:var(--beige);margin-top:10px;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
 .info .intro{margin-top:20px;color:#e2d6bf;font-size:1.05rem}
 .btn{position:relative;display:inline-block;margin-top:28px;padding:14px 36px;border:1px solid var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;font-weight:500;color:var(--gold-hi);overflow:hidden;box-shadow:0 0 18px rgba(217,183,122,.25),inset 0 0 14px rgba(217,183,122,.1);transition:background .4s,color .4s,box-shadow .4s}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(251,231,176,.55) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;background-position:-150% 0;pointer-events:none}
@@ -171,11 +171,11 @@ section{position:relative;padding:120px 6vw}
 .author p{color:#e2d6bf;font-size:1.05rem;margin-bottom:18px}
 .author blockquote{margin:28px 0;padding-left:24px;border-left:1px solid var(--gold);box-shadow:-6px 0 18px -10px rgba(217,183,122,.6);color:var(--beige);font-size:1.1rem;font-style:italic}
 .author blockquote cite{display:block;margin-top:10px;font-size:.9rem;color:var(--gold-deep);font-style:normal}
-.portrait-stage{position:relative;width:100%;max-width:460px;aspect-ratio:5/6;margin:0 auto;perspective:1000px}
+.portrait-stage{position:relative;align-self:center;width:100%;max-width:460px;aspect-ratio:5/6;margin:0 auto;perspective:1000px}
 .portrait-stage::before{content:"";position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(251,231,176,.22),transparent 65%);filter:blur(18px);z-index:0}
 .pop-word{display:none;position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-weight:600;font-size:clamp(4.5rem,13vw,9rem);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(217,183,122,.6);text-shadow:0 0 30px rgba(217,183,122,.25);pointer-events:none;user-select:none}
 .pop-ring{display:none;position:absolute;inset:10% 8% 4% 12%;border:1px solid rgba(217,183,122,.45);border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 40px rgba(217,183,122,.2);z-index:0}
-.pop-cut{position:absolute;left:50%;bottom:0;width:100%;height:auto;z-index:2;filter:grayscale(1) contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(217,183,122,.22));transform:translateX(-50%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.pop-cut{position:absolute;left:50%;top:50%;width:100%;height:auto;z-index:2;filter:contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(217,183,122,.22));transform:translate(-50%,-50%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 @media(max-width:860px){.author{grid-template-columns:1fr}}
 
 /* Doodle room (last section) */
@@ -247,7 +247,7 @@ body[data-theme="light"] .feature .cover img{box-shadow:0 40px 90px rgba(60,45,2
 body[data-theme="light"] .feature .cover::before{background:radial-gradient(circle,rgba(251,231,176,.35),transparent 60%)}
 body[data-theme="light"] .pop-word{-webkit-text-stroke-color:rgba(140,107,67,.7);text-shadow:none}
 body[data-theme="light"] .pop-ring{border-color:rgba(140,107,67,.45);box-shadow:none}
-body[data-theme="light"] .pop-cut{filter:grayscale(1) contrast(1.05) drop-shadow(0 30px 30px rgba(60,45,25,.3))}
+body[data-theme="light"] .pop-cut{filter:contrast(1.05) drop-shadow(0 30px 30px rgba(60,45,25,.3))}
 body[data-theme="light"] .portrait-stage::before{background:radial-gradient(circle,rgba(251,231,176,.35),transparent 65%)}
 body[data-theme="light"] .chapter .body p,
 body[data-theme="light"] #philosophy p{color:var(--ink-soft)}
@@ -288,7 +288,7 @@ body[data-theme="light"] footer img{filter:none}
 body[data-theme="light"] .doodle-hint p{color:var(--ink-soft)}
 
 /* ===== Silver theme (Teenage Lessons): neutral greys with silver accents ===== */
-body[data-theme="silver"]{--gold:#d7d9dc;--gold-hi:#f4f5f7;--gold-deep:#9ea3aa;--gold-ink:#aeb3ba;--beige:#c9ccd1;--grey:#8a8f96;--ivory:#f2f2f2;--scene-ratio:16/9;--scene-bg:url("gallery-scene.jpg");--podium:79%;background:#0a0a0b;color:var(--ivory)}
+body[data-theme="silver"]{--gold:#d7d9dc;--gold-hi:#f4f5f7;--gold-deep:#9ea3aa;--gold-ink:#aeb3ba;--beige:#c9ccd1;--grey:#8a8f96;--ivory:#f2f2f2;--scene-ratio:16/9;--scene-bg:url("assets/gallery-scene.jpg");--podium:79%;background:#0a0a0b;color:var(--ivory)}
 body[data-theme="silver"] #collection,
 body[data-theme="silver"] #buy,
 body[data-theme="silver"] #countdown,
@@ -303,9 +303,11 @@ body[data-theme="silver"] .buy-card{border-color:rgba(200,204,210,.55);backgroun
 body[data-theme="silver"] .buy-store{color:var(--ivory);text-shadow:none}
 body[data-theme="silver"] .buy-cta{color:#0a0a0b;background:#d7d9dc}
 body[data-theme="silver"] .buy-card:hover .buy-cta{background:#fff}
+body[data-theme="silver"] .scene{background:#0a0a0b;box-shadow:0 0 0 1px rgba(200,204,210,.32),0 40px 90px rgba(0,0,0,.6)}
+body[data-theme="silver"] .scene::before{content:"";position:absolute;inset:0;background:var(--scene-bg) center/100% 100% no-repeat;filter:grayscale(1) brightness(.82)}
 body[data-theme="silver"] .pop-word{-webkit-text-stroke-color:rgba(200,204,210,.6)}
 body[data-theme="silver"] .pop-ring{border-color:rgba(200,204,210,.45)}
-body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(200,204,210,.2))}
+body[data-theme="silver"] .pop-cut{filter:contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(200,204,210,.2))}
 
 /* ===== Home popup with confetti ===== */
 .popup{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .6s}
@@ -336,7 +338,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <nav>
-  <a class="logo" href="#top"><img id="nav-logo" src="ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')"></a>
+  <a class="logo" href="#top"><img id="nav-logo" src="assets/ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='assets/ib-logo.png';this.classList.add('silvered')"></a>
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#collection">Collection</a></li>
@@ -349,7 +351,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 <header class="hero" id="top">
   <div class="glow"></div>
   <div class="dust" id="dust"></div>
-  <img id="hero-mark" class="mark" src="ib-logo.png" alt="IB monogram" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
+  <img id="hero-mark" class="mark" src="assets/ib-logo.png" alt="IB monogram" onerror="this.onerror=null;this.src='assets/ib-logo.png';this.classList.add('silvered')">
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
   <span class="launch-pill" style="margin-top:22px">NOW LIVE · 25 DECEMBER 2026</span>
@@ -383,15 +385,15 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
     <p class="buy-sub" id="buy-sub">What Remains When Everything Changes. Available now in print and ebook.</p>
     <div class="buy-grid">
       <a class="buy-card" id="buy-notion" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img store-logo" src="np.png" data-black="notion-black.png" alt="Notion Press" onerror="this.onerror=null;this.src='np.png'"></span>
+        <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img store-logo" src="assets/notionpress-light.png" data-black="assets/notionpress-black.png" data-silver="assets/notionpress-light.png" alt="Notion Press" onerror="this.onerror=null;this.src='assets/notionpress-light.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-amazon" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.jpg" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="assets/amazon-logo.png" data-black="assets/amazon-logo-light.jpg" data-silver="assets/amazon-logo-silver.png" alt="Amazon.in" onerror="this.onerror=null;this.src='assets/amazon-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-flipkart" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.jpg" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="assets/flipkart-logo.png" data-black="assets/flipkart-logo-light.jpg" data-silver="assets/flipkart-logo-silver.png" alt="Flipkart" onerror="this.onerror=null;this.src='assets/flipkart-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
@@ -411,7 +413,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 <section id="emberness">
   <div class="feature" id="feat-grid">
     <div class="cover reveal" id="feat-cover-wrap">
-      <img id="feat-cover" src="emberness-cover.png" alt="Book cover">
+      <img id="feat-cover" src="assets/emberness-cover.png" alt="Book cover">
     </div>
     <div class="reveal">
       <div class="eyebrow" id="feat-eyebrow">Featured Publication</div>
@@ -430,7 +432,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
     <div class="portrait-stage reveal" id="portrait">
       <div class="pop-word" aria-hidden="true">ISHA</div>
       <div class="pop-ring" aria-hidden="true"></div>
-      <img class="pop-cut" src="isha-cutout.png" alt="Portrait of Isha Bhama">
+      <img class="pop-cut" src="assets/isha-cutout.png" alt="Portrait of Isha Bhama">
     </div>
     <div class="reveal">
       <div class="eyebrow">About the Author</div>
@@ -439,7 +441,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
       <p>Isha Bhama is a contemporary writer drawn to the complexities of human existence, the contradictions within us, and the quiet transformations that shape who we become.</p>
       <p>Her debut philosophical literary work, <span class="gold-text">EMBERNESS: What Remains When Everything Changes</span>, brings together thirteen independent yet interconnected reflections on existence and the essence of being.</p>
       <blockquote>
-        &ldquo;I have always been drawn to the things that cannot easily be explained: the contradictions we carry, the moments that change us, and the parts of ourselves that remain unseen.&rdquo;
+        &ldquo;I was never made for cages, neither as a human nor as an author. I have always believed in leaving room for the unknown, both in life and in writing. There is so much more to discover, so many ideas to explore, and so many ways to tell a story.<br><br>After all, the most beautiful ideas often begin where our certainty ends.&rdquo;
         <cite>&mdash; Isha Bhama</cite>
       </blockquote>
       <a class="btn ghost" href="#buy">Buy EMBERNESS</a>
@@ -461,7 +463,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 </section>
 
 <footer id="contact">
-  <img id="foot-logo" src="ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
+  <img id="foot-logo" src="assets/ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='assets/ib-logo.png';this.classList.add('silvered')">
   <p class="closing">Where words meet the essence of being.</p>
   <div class="links">
     <a href="https://www.instagram.com/versesofbeingg">Instagram</a>
@@ -480,11 +482,31 @@ const SITE = {
       subtitle: "What Remains When Everything Changes.",
       author: "Isha Bhama",
       intro: "An introspective exploration of what it means to exist, to become, to lose, to change and to remain.",
-      cover: "emberness-cover.png",
+      cover: "assets/emberness-cover.png",
       status: "Now Available",
       target: "#buy",
       glow: "rgba(251,231,176,.3)",
       theme: "dark"
+    },
+    {
+      id: "teenage-lessons",
+      title: "TEENAGE LESSONS",
+      subtitle: "The Flash Period",
+      author: "Isha Bhama",
+      intro: "A short story about teenage life, the experiences we go through, the mistakes we make, and the little lessons we learn along the way.",
+      cover: "assets/teenage-lessons-cover.webp",
+      status: "Now Available",
+      target: "#buy",
+      glow: "rgba(200,204,210,.3)",
+      theme: "silver",  // silver theme for the Teenage Lessons book
+      logo: "silver",   // ...with the silver monogram
+      buy: {
+        title: "TEENAGE LESSONS",
+        sub: "Teenage Lessons: The Flash Period. Available now in print and ebook.",
+        notion: "https://notionpress.com/in/read/teenage-lessons/teenage-lessons?srsltid=AY6E9620vBUJAqtvh5EaPI1951gSqiBTUKg1dO1UzktGicaT1ZOouRoE",
+        amazon: "https://www.amazon.in/Teenage-lessons-Period-Isha-Bhama/dp/1649513585",
+        flipkart: "https://www.flipkart.com/teenage-lessons/p/itm0bfeedce48efc"
+      }
     },
     {
       id: "yours-in-secret",
@@ -498,26 +520,6 @@ const SITE = {
       target: "#collection",
       glow: "rgba(217,183,122,.3)",
       theme: "dark"
-    },
-    {
-      id: "teenage-lessons",
-      title: "TEENAGE LESSONS",
-      subtitle: "The Flash Period",
-      author: "Isha Bhama",
-      intro: "A short story by Isha Bhama.",
-      cover: "teenage-lessons-cover.webp",
-      status: "Now Available",
-      target: "#buy",
-      glow: "rgba(200,204,210,.3)",
-      theme: "light",   // this book uses the white theme
-      logo: "silver",   // ...with the silver monogram
-      buy: {
-        title: "TEENAGE LESSONS",
-        sub: "Teenage Lessons: The Flash Period. Available now in print and ebook.",
-        notion: "https://notionpress.com/in/read/teenage-lessons/teenage-lessons?srsltid=AY6E9620vBUJAqtvh5EaPI1951gSqiBTUKg1dO1UzktGicaT1ZOouRoE",
-        amazon: "https://www.amazon.in/Teenage-lessons-Period-Isha-Bhama/dp/1649513585",
-        flipkart: "https://www.flipkart.com/teenage-lessons/p/itm0bfeedce48efc"
-      }
     },
     // Locked future slots: add { locked: true, label: "..." } entries to expand the gallery.
     { id: "slot-4", title: "", locked: true, label: "A Story Yet to Unfold", theme: "dark" },
@@ -560,7 +562,7 @@ function setBuy(b){
 /* Featured section content, keyed by book id. Books without an entry use EMBERNESS. */
 const FEATURED = {
   "emberness": {
-    cover: "emberness-cover.png",
+    cover: "assets/emberness-cover.png",
     eyebrow: "Featured Publication",
     title: "EMBERNESS",
     subtitle: "What Remains When Everything Changes.",
@@ -584,13 +586,13 @@ const FEATURED = {
     btn: null
   },
   "teenage-lessons": {
-    cover: "teenage-lessons-cover.wepb",
+    cover: "assets/teenage-lessons-cover.webp",
     eyebrow: "Featured Publication",
     title: "TEENAGE LESSONS",
     subtitle: "The Flash Period",
     meta: "Isha Bhama",
     pill: "NOW AVAILABLE",
-    paras: ["A short story by Isha Bhama."],
+    paras: ["A short story about teenage life, the experiences we go through, the mistakes we make, and the little lessons we learn along the way."],
     btn: "Buy Now", href: "#buy"
   }
 };
@@ -630,25 +632,24 @@ function setTheme(theme, logo){
   [navLogo, heroMark, footLogo].forEach(img => {
     img.onerror = null;
     img.classList.remove("silvered", "logo-light");
-    if (light){
-      // Reuse the existing transparent logo and tint it dark for the pale theme.
-      img.src = "ib-logo.png";
-      img.classList.add("logo-light");
-    } else if (silverLogo){
-      // Silver mark for the dark silver theme; fall back to the standard mark tinted silver.
+    if (silverLogo){
       img.onerror = () => {
         img.onerror = null;
-        img.src = "ib-logo.png";
+        img.src = "assets/ib-logo.png";
         img.classList.add("silvered");
       };
-      img.src = "ib-logo-silver.png";
+      img.src = "assets/ib-logo-silver.png";
+    } else if (light){
+      // Reuse the existing transparent logo and tint it dark for the pale theme.
+      img.src = "assets/ib-logo.png";
+      img.classList.add("logo-light");
     } else {
-      img.src = "ib-logo.png";
+      img.src = "assets/ib-logo.png";
     }
   });
-  // Store logos: black versions on the light theme only
+  // Use the light logo files for the silver theme and black versions for the pale theme.
   document.querySelectorAll(".store-logo").forEach(img => {
-    img.src = light ? img.dataset.black : img.dataset.white;
+    img.src = silverLogo ? img.dataset.silver : light ? img.dataset.black : img.dataset.white;
   });
 }
 

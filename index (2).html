@@ -70,7 +70,7 @@ section{position:relative;padding:120px 6vw}
 #collection{background:radial-gradient(ellipse at 50% 30%,#2a2216,var(--warm-black) 70%);overflow:hidden;position:relative}
 /* Scene: 16:9 box, background image fills it exactly.
    Podium centre in the image: 49.5% across, 79% down. */
-.scene{position:relative;width:100%;max-width:1600px;aspect-ratio:16/9;margin:40px auto 0;background:url("gallery-scene.jpg") center/100% 100% no-repeat var(--warm-black);border-radius:4px;box-shadow:0 0 0 1px rgba(217,183,122,.25),0 40px 90px rgba(0,0,0,.6);container-type:inline-size;overflow:hidden}
+.scene{position:relative;width:100%;max-width:1600px;aspect-ratio:16/9;margin:40px auto 0;background:url("assets/gallery-scene.jpg") center/100% 100% no-repeat var(--warm-black);border-radius:4px;box-shadow:0 0 0 1px rgba(217,183,122,.25),0 40px 90px rgba(0,0,0,.6);container-type:inline-size;overflow:hidden}
 .scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 79%,transparent 30%,rgba(8,7,6,.5) 100%);pointer-events:none;z-index:1}
 .stage{position:absolute;inset:0;perspective:1600px;user-select:none;touch-action:pan-y;z-index:2}
 .stage .spot{position:absolute;top:calc(78% - 14cqw);left:49.5%;width:28cqw;height:28cqw;transform:translateX(-50%);background:radial-gradient(circle,rgba(251,231,176,.22),transparent 62%);pointer-events:none;transition:background .9s;mix-blend-mode:screen}
@@ -194,7 +194,7 @@ footer .small a{color:var(--gold)}
 <body>
 
 <nav>
-  <a class="logo" href="#top"><img src="ib-logo.png" alt="Verses of Beingg"></a>
+  <a class="logo" href="#top"><img src="assets/ib-logo.png" alt="Verses of Beingg"></a>
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#collection">The Collection</a></li>
@@ -207,7 +207,7 @@ footer .small a{color:var(--gold)}
 <header class="hero" id="top">
   <div class="glow"></div>
   <div class="dust" id="dust"></div>
-  <img class="mark" src="ib-logo.png" alt="IB monogram">
+  <img class="mark" src="assets/ib-logo.png" alt="IB monogram">
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
   <a class="scroll" href="#collection" aria-label="Scroll down"></a>
@@ -253,7 +253,7 @@ footer .small a{color:var(--gold)}
 <section id="emberness">
   <div class="feature">
     <div class="cover reveal">
-      <img src="emberness-cover.png" alt="EMBERNESS book cover">
+      <img src="assets/emberness-cover.png" alt="EMBERNESS book cover">
     </div>
     <div class="reveal">
       <div class="eyebrow">Featured Publication</div>
@@ -293,7 +293,7 @@ footer .small a{color:var(--gold)}
 <section id="about">
   <div class="author">
     <div class="portrait reveal" id="portrait">
-      <img src="isha-bhama.png" alt="Portrait of Isha Bhama">
+      <img src="assets/isha-cutout.png" alt="Portrait of Isha Bhama">
     </div>
     <div class="reveal">
       <div class="eyebrow">About the Author</div>
@@ -315,7 +315,7 @@ footer .small a{color:var(--gold)}
 </section>
 
 <footer id="contact">
-  <img src="ib-logo.png" alt="Verses of Beingg">
+  <img src="assets/ib-logo.png" alt="Verses of Beingg">
   <p class="closing">Where words meet the essence of being.</p>
   <div class="links">
     <a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">X</a>
@@ -335,7 +335,7 @@ const SITE = {
       subtitle: "What Remains When Everything Changes.",
       author: "Isha Bhama",
       intro: "An introspective exploration of what it means to exist, to become, to lose, to change and to remain.",
-      cover: "emberness-cover.png",
+      cover: "assets/emberness-cover.png",
       status: "Launching 27 Dec 2026",
       target: "#emberness",
       glow: "rgba(251,231,176,.3)"
