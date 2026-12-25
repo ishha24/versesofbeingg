@@ -257,52 +257,111 @@ footer img{animation:footerBreath 5s ease-in-out infinite}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
 
-/* ===== Christmas-only atmosphere: activated by the date gate in JavaScript ===== */
-#christmasLights, #christmasGreeting, #christmasSnow{display:none}
-body.christmas-day #christmasLights{
-  display:flex;position:fixed;top:0;left:0;width:100%;height:24px;z-index:120;
-  justify-content:space-around;align-items:flex-start;pointer-events:none;
-  padding:0 3vw;overflow:hidden
-}
-#christmasLights i{
-  display:block;width:9px;height:9px;border-radius:50%;
-  background:var(--light-color);margin-top:-3px;
-  box-shadow:0 0 8px 3px var(--light-color);
-  animation:christmasTwinkle var(--twinkle,1.8s) ease-in-out infinite alternate;
-  animation-delay:var(--light-delay,0s)
-}
-@keyframes christmasTwinkle{
-  from{opacity:.38;filter:brightness(.8);transform:scale(.78)}
-  to{opacity:1;filter:brightness(1.5);transform:scale(1.12)}
-}
-body.christmas-day #christmasGreeting{
-  display:inline-flex;align-items:center;gap:9px;margin-top:12px;
-  padding:7px 17px;border:1px solid rgba(217,183,122,.48);
-  border-radius:999px;background:rgba(12,18,14,.72);
-  color:#f6e8c7;letter-spacing:.12em;text-transform:uppercase;
-  font-size:.72rem;backdrop-filter:blur(8px);
-  box-shadow:0 0 24px rgba(217,183,122,.16);
-  animation:christmasGlow 3.2s ease-in-out infinite
-}
-#christmasGreeting .star{color:#d9b77a;font-size:1rem}
-@keyframes christmasGlow{
-  0%,100%{box-shadow:0 0 14px rgba(217,183,122,.12);border-color:rgba(217,183,122,.35)}
-  50%{box-shadow:0 0 28px rgba(217,183,122,.3);border-color:rgba(251,231,176,.75)}
-}
-body.christmas-day #christmasSnow{
-  display:block;position:fixed;inset:0;width:100%;height:100%;
-  z-index:90;pointer-events:none
-}
-@media(prefers-reduced-motion:reduce){
-  body.christmas-day #christmasLights i,
-  body.christmas-day #christmasGreeting{animation:none}
-  body.christmas-day #christmasSnow{display:none}
-}
+/* ===== Subtle Christmas snowfall: enabled only on Dec 25–26 (IST) ===== */
+#christmasSnow{display:none}
+body.christmas-day #christmasSnow{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:89;pointer-events:none;opacity:.22}
+@media(prefers-reduced-motion:reduce){body.christmas-day #christmasSnow{display:none}}
 
+/* ===== Per-publication visual identities ===== */
+body{transition:background .9s ease,color .9s ease}
+section,footer,nav,.scene,.buy-card,.buy-store,.buy-cta,.btn,.arrow,.feature .cover img{transition:background .9s ease,color .8s ease,border-color .8s ease,box-shadow .8s ease}
+nav .logo{transform:translateY(8px);transition:transform .35s ease}
+nav .logo img{display:block}
+body.theme-teenage{
+  --charcoal:#e9e7e4;--warm-black:#f5f4f1;--beige:#66636a;--ivory:#29272d;
+  --bronze:#99939c;--gold:#77717d;--gold-hi:#35323a;--gold-deep:#a9a4aa;--grey:#77737a;
+  background:#f5f4f1;color:#29272d;
+  background-image:radial-gradient(circle at 15% 15%,rgba(255,255,255,.9),transparent 30%),radial-gradient(circle at 85% 70%,rgba(183,180,188,.18),transparent 34%);
+}
+body.theme-teenage nav{background:linear-gradient(to bottom,rgba(247,246,243,.96),rgba(247,246,243,.76));border-image:linear-gradient(90deg,transparent,rgba(90,86,96,.25),transparent) 1;box-shadow:0 8px 28px rgba(50,46,55,.06)}
+body.theme-teenage nav ul a{color:#39363e}
+body.theme-teenage nav ul a:hover{color:#77717d;text-shadow:0 0 12px rgba(120,115,128,.22)}
+body.theme-teenage nav .logo img{filter:drop-shadow(0 2px 5px rgba(40,36,45,.12))}
+body.theme-teenage .hero{background:radial-gradient(ellipse at 75% 48%,rgba(211,207,216,.34),transparent 38%),linear-gradient(135deg,#f7f6f3,#e9e7e6 55%,#f5f3f0)}
+body.theme-teenage .hero .glow{background:radial-gradient(circle at 72% 42%,rgba(255,255,255,.95),transparent 48%),radial-gradient(circle at 18% 80%,rgba(193,190,198,.25),transparent 48%);animation:drift 20s ease-in-out infinite alternate}
+body.theme-teenage .hero .dust i{background:radial-gradient(circle,#fff,var(--gold) 55%,transparent 75%);box-shadow:0 0 8px rgba(110,105,116,.2)}
+body.theme-teenage .hero h1{background:linear-gradient(100deg,#29272d,#57525d 48%,#29272d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+body.theme-teenage .hero p.tag{color:#77717d;text-shadow:none}
+body.theme-teenage h2{background:linear-gradient(100deg,#29272d 0%,#55515b 50%,#29272d 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-teenage .gold-text{background:linear-gradient(100deg,#77717d,#35323a 50%,#77717d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-teenage .eyebrow{color:#77717d;text-shadow:none}
+body.theme-teenage .launch-pill{border-color:rgba(90,86,96,.28);color:#514d56;background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(215,212,219,.55),rgba(255,255,255,.45));box-shadow:0 5px 18px rgba(55,50,60,.06)}
+body.theme-teenage .btn{border-color:#77717d;color:#39363e;box-shadow:0 5px 20px rgba(55,50,60,.08),inset 0 0 12px rgba(255,255,255,.45)}
+body.theme-teenage .btn:hover{background:#77717d;color:#fff}
+body.theme-teenage .hero-buy{background:linear-gradient(100deg,#d9d6d9,#f8f7f5 50%,#d9d6d9);background-size:200% 100%;color:#29272d;border-color:#aaa5ae}
+body.theme-teenage .scroll{background:linear-gradient(#77717d,transparent);box-shadow:0 0 8px rgba(90,86,96,.2)}
+body.theme-teenage #collection{background:linear-gradient(180deg,#efeeeb,#e6e4e3 55%,#f5f4f1)}
+body.theme-teenage .scene{background:radial-gradient(ellipse at 50% 72%,#fff 0%,#e5e3e5 48%,#d8d6d9 100%);box-shadow:0 0 0 1px rgba(95,90,102,.16),0 35px 75px rgba(44,40,50,.12)}
+body.theme-teenage .scene::after{background:radial-gradient(ellipse at 50% 79%,transparent 25%,rgba(70,66,76,.10) 100%)}
+body.theme-teenage .stage .spot{background:radial-gradient(circle,rgba(255,255,255,.9),transparent 65%)}
+body.theme-teenage .slot .spine{background:linear-gradient(90deg,#aaa6ad,#e8e5e9 50%,#8f8995)}
+body.theme-teenage .slot.active .front{box-shadow:0 25px 55px rgba(40,36,45,.22),0 0 42px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.75)}
+body.theme-teenage .slot.near{filter:brightness(.92) blur(.35px)}
+body.theme-teenage .slot .face{background:linear-gradient(160deg,#f7f6f4,#d9d6dc 70%);border-color:rgba(90,86,96,.25);box-shadow:inset 0 0 35px rgba(255,255,255,.5)}
+body.theme-teenage .slot .face h4{color:#39363e;text-shadow:none}
+body.theme-teenage .slot .face small{color:#66616b}
+body.theme-teenage .slot.locked .face{background:linear-gradient(160deg,#e7e5e4,#d3d0d2)}
+body.theme-teenage .slot .tag{background:rgba(250,249,247,.9);border-color:rgba(90,86,96,.3);color:#514d56;box-shadow:none}
+body.theme-teenage .arrow{border-color:rgba(90,86,96,.4);color:#514d56;box-shadow:0 0 12px rgba(60,55,65,.06)}
+body.theme-teenage .arrow:hover{background:rgba(90,86,96,.08);box-shadow:0 0 20px rgba(60,55,65,.12)}
+body.theme-teenage .progress{color:#77717d;text-shadow:none}
+body.theme-teenage .info h3{background:linear-gradient(100deg,#29272d,#77717d 50%,#29272d);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-teenage .info .sub{color:#77717d;text-shadow:none}
+body.theme-teenage .info .author,body.theme-teenage .info .intro{color:#5f5b63}
+body.theme-teenage #buy{background:linear-gradient(180deg,#f1f0ed,#e5e3e4 55%,#f5f4f1);border-color:rgba(90,86,96,.16)}
+body.theme-teenage .buy-sub,body.theme-teenage .buy-note{color:#68646c}
+body.theme-teenage .buy-card{border-color:rgba(90,86,96,.24);background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(226,223,228,.72));box-shadow:0 12px 34px rgba(50,46,55,.08),inset 0 0 22px rgba(255,255,255,.5)}
+body.theme-teenage .buy-card:hover{box-shadow:0 18px 42px rgba(50,46,55,.14),inset 0 0 26px rgba(255,255,255,.7)}
+body.theme-teenage .buy-store{color:#39363e;text-shadow:none}
+body.theme-teenage .buy-store small{color:#77717d}
+body.theme-teenage .buy-cta{background:#77717d;color:#fff}
+body.theme-teenage .buy-card:hover .buy-cta{background:#514d56}
+body.theme-teenage #countdown{background:radial-gradient(ellipse at 50% 40%,rgba(210,207,215,.35),transparent 60%),linear-gradient(180deg,#f5f4f1,#e8e6e8 50%,#f5f4f1)}
+body.theme-teenage .launch-copy,body.theme-teenage .cd-quote,body.theme-teenage .launch-date{color:#625e66}
+body.theme-teenage #emberness{background:radial-gradient(ellipse at 20% 50%,rgba(215,212,219,.45),transparent 55%),linear-gradient(180deg,#f5f4f1,#e9e7e8 40%,#f5f4f1)}
+body.theme-teenage .feature .cover::before{background:radial-gradient(circle,rgba(255,255,255,.9),transparent 60%)}
+body.theme-teenage .feature .cover img{box-shadow:0 35px 75px rgba(40,36,45,.16),0 0 50px rgba(255,255,255,.7),0 0 0 1px rgba(90,86,96,.18)}
+body.theme-teenage .feature .title{background:linear-gradient(100deg,#77717d,#35323a 50%,#77717d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+body.theme-teenage .feature .subtitle,body.theme-teenage .feature p{color:#514d56;text-shadow:none}
+body.theme-teenage .feature .meta{color:#77717d}
+body.theme-teenage .quote{background:linear-gradient(100deg,#77717d,#35323a 50%,#77717d);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-teenage .chapter{border-color:rgba(90,86,96,.18)}
+body.theme-teenage .chapter:hover{background:linear-gradient(90deg,transparent,rgba(90,86,96,.06),transparent)}
+body.theme-teenage .chapter .num,body.theme-teenage .chapter .plus{color:#77717d;text-shadow:none}
+body.theme-teenage .chapter .name{color:#35323a}
+body.theme-teenage .chapter .theme,body.theme-teenage .chapter .body p{color:#68646c}
+body.theme-teenage #philosophy{background:radial-gradient(ellipse at 50% 100%,rgba(210,207,215,.35),transparent 60%)}
+body.theme-teenage #philosophy p{color:#5f5b63}
+body.theme-teenage #about{background:#eeecea}
+body.theme-teenage #about::before{background:radial-gradient(circle at 15% 30%,rgba(255,255,255,.8),transparent 40%)}
+body.theme-teenage .author .portrait{box-shadow:0 0 0 1px rgba(90,86,96,.22),0 0 40px rgba(50,46,55,.08)}
+body.theme-teenage .author .role{color:#77717d;text-shadow:none}
+body.theme-teenage .author p{color:#514d56}
+body.theme-teenage .author blockquote{border-color:#96909b;color:#625e66;box-shadow:-6px 0 18px -10px rgba(90,86,96,.22)}
+body.theme-teenage .author blockquote cite{color:#77717d}
+body.theme-teenage .social a{border-color:rgba(90,86,96,.35);color:#514d56;box-shadow:0 0 12px rgba(50,46,55,.05)}
+body.theme-teenage .social a:hover{background:rgba(90,86,96,.08);box-shadow:0 0 20px rgba(50,46,55,.1)}
+body.theme-teenage footer{background:linear-gradient(180deg,#e8e6e4,#f1efed);border-color:rgba(90,86,96,.2);box-shadow:0 -20px 60px -30px rgba(50,46,55,.1)}
+body.theme-teenage footer .closing{color:#625e66;text-shadow:none}
+body.theme-teenage footer .links a{color:#514d56}
+body.theme-teenage footer .small{color:#77717d}
+body.theme-teenage footer .small a{color:#514d56}
+body.theme-teenage .scroll-progress{background:rgba(90,86,96,.12)}
+body.theme-teenage .scroll-progress span{background:linear-gradient(90deg,#aaa5ad,#514d56);box-shadow:0 0 10px rgba(90,86,96,.2)}
+body.theme-teenage .hero:after{border-color:rgba(90,86,96,.12)}
+body.theme-teenage .launch-headline{animation:none;filter:none}
+body.theme-teenage .hero .launch-pill{box-shadow:0 5px 18px rgba(55,50,60,.06)}
+body.theme-teenage .gold-text{animation-duration:12s}
+body.theme-teenage .buy-card:before{background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%)}
+body.theme-teenage .author .portrait:after{background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 70%)}
+#embernessStores,#teenageStores{transition:opacity .35s ease}
+#teenageStores{display:none}
+body.theme-teenage #embernessStores{display:none}
+body.theme-teenage #teenageStores{display:grid}
+@media(max-width:760px){nav .logo{transform:translateY(5px)}}
 </style>
 </head>
-<body>
-<div id="christmasLights" aria-hidden="true"></div>
+<body class="theme-ember">
 <canvas id="christmasSnow" aria-hidden="true"></canvas>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 <canvas id="celebration" aria-hidden="true"></canvas>
@@ -325,8 +384,7 @@ body.christmas-day #christmasSnow{
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
   <span class="launch-pill" style="margin-top:22px">NOW LIVE · 25 DECEMBER 2026</span>
-  <div id="christmasGreeting" aria-label="Merry Christmas"><span class="star">✦</span> Merry Christmas <span class="star">✦</span></div>
-  <a class="btn hero-buy" href="#buy">Buy EMBERNESS</a>
+  <a class="btn hero-buy" id="heroBuy" href="#buy">Buy EMBERNESS</a>
   <a class="scroll" href="#collection" aria-label="Scroll down"></a>
 </header>
 
@@ -354,32 +412,38 @@ body.christmas-day #christmasSnow{
 <section id="buy">
   <div class="reveal">
     <div class="eyebrow">Buy Now</div>
-    <h2>Get Your Copy of EMBERNESS</h2>
-    <p class="buy-sub">What Remains When Everything Changes. Available now in print and ebook.</p>
-    <div class="buy-grid">
-      <a class="buy-card" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener">
+    <h2 id="buyHeading">Get Your Copy of EMBERNESS</h2>
+    <p class="buy-sub" id="buySubtitle">What Remains When Everything Changes. Available now in print and ebook.</p>
+    <div class="buy-grid" id="embernessStores">
+      <a class="buy-card" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener noreferrer">
         <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img" src="np.png" alt="Notion Press"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
-      <a class="buy-card" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
+      <a class="buy-card" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener noreferrer">
         <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img" src="amazon-logo.png" alt="Amazon.in"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
-      <a class="buy-card" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
+      <a class="buy-card" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener noreferrer">
         <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img" src="flipkart-logo.png" alt="Flipkart"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
-    <p class="buy-note">Also available in print and ebook through the retailers above.</p>
+    <div class="buy-grid" id="teenageStores">
+      <a class="buy-card" href="https://amzn.in/d/03JylmwQ" target="_blank" rel="noopener noreferrer">
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img" src="amazon-logo.png" alt="Amazon.in"></span>
+        <span class="buy-cta">Buy now &rarr;</span>
+      </a>
+    </div>
+    <p class="buy-note" id="buyNote">Also available in print and ebook through the retailers above.</p>
   </div>
 </section>
 
 <!-- Launch announcement -->
 <section id="countdown">
   <div class="eyebrow">THE WAIT IS OVER</div>
-  <h2 class="launch-headline gold-text">EMBERNESS IS HERE.</h2>
-  <p class="launch-copy">A new beginning. A story that is now yours to discover.</p>
-  <p class="cd-quote">&ldquo;What remains when everything changes?&rdquo;</p>
+  <h2 class="launch-headline gold-text" id="launchHeadline">EMBERNESS IS HERE.</h2>
+  <p class="launch-copy" id="launchCopy">A new beginning. A story that is now yours to discover.</p>
+  <p class="cd-quote" id="launchQuote">&ldquo;What remains when everything changes?&rdquo;</p>
   <p class="launch-date">Officially launched · 25 December 2026</p>
   <p style="margin-top:28px"><a class="btn" href="#buy">Get Your Copy</a></p>
 </section>
@@ -388,18 +452,20 @@ body.christmas-day #christmasSnow{
 <section id="emberness">
   <div class="feature">
     <div class="cover reveal">
-      <img src="emberness-cover.png" alt="EMBERNESS book cover">
+      <img id="featuredCover" src="emberness-cover.png" alt="EMBERNESS book cover">
     </div>
     <div class="reveal">
       <div class="eyebrow">Featured Publication</div>
-      <h2 class="title" style="margin-top:14px">EMBERNESS</h2>
-      <div class="subtitle">What Remains When Everything Changes.</div>
-      <div class="meta">Isha Bhama</div>
-      <span class="launch-pill">OUT NOW · 25 DECEMBER 2026</span>
-      <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
-      <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
-      <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>
-      <a class="btn" href="#buy">Buy Now</a>
+      <h2 class="title" id="featuredTitle" style="margin-top:14px">EMBERNESS</h2>
+      <div class="subtitle" id="featuredSubtitle">What Remains When Everything Changes.</div>
+      <div class="meta" id="featuredMeta">Isha Bhama</div>
+      <span class="launch-pill" id="featuredStatus">OUT NOW · 25 DECEMBER 2026</span>
+      <div id="featuredDescription">
+        <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
+        <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
+        <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>
+      </div>
+      <a class="btn" id="featuredBuy" href="#buy">Buy Now</a>
     </div>
   </div>
 
@@ -421,7 +487,7 @@ body.christmas-day #christmasSnow{
         &ldquo;I have always been drawn to the things that cannot easily be explained: the contradictions we carry, the moments that change us, and the parts of ourselves that remain unseen.&rdquo;
         <cite>&mdash; Isha Bhama</cite>
       </blockquote>
-      <a class="btn ghost" href="#buy">Buy EMBERNESS</a>
+      <a class="btn ghost" id="aboutBuy" href="#buy">Buy EMBERNESS</a>
       <div class="social" style="margin-top:28px">
         <a href="https://www.instagram.com/ishabhama/" target="_blank" rel="noopener noreferrer" aria-label="Isha Bhama on Instagram">IG</a>
         <a href="https://www.linkedin.com/in/isha-bhama-aa921a279/" target="_blank" rel="noopener noreferrer" aria-label="Isha Bhama on LinkedIn">IN</a>
@@ -454,6 +520,19 @@ const SITE = {
       status: "Now Available",
       target: "#buy",
       glow: "rgba(251,231,176,.3)"
+    },
+    {
+      id: "teenage-lessons",
+      title: "TEENAGE LESSONS",
+      subtitle: "The Flash Period",
+      author: "Isha Bhama",
+      intro: "",
+      cover: "teenage-lessons.jpg",
+      status: "Now Available",
+      purchaseUrl: "https://amzn.in/d/03JylmwQ",
+      theme: "teenage",
+      target: "#buy",
+      glow: "rgba(255,255,255,.78)"
     },
     {
       id: "yours-in-secret",
@@ -537,8 +616,8 @@ function renderInfo(){
     info.innerHTML = `<div class="eyebrow">${b.status}</div><h3>${b.title}</h3>
       ${b.subtitle ? `<div class="sub">${b.subtitle}</div>` : ""}
       <div class="author">${b.author}</div>
-      <p class="intro">${b.intro}</p>
-      <a class="btn" href="${b.target}">${b.teaser ? "Explore Book" : "Buy Now"}</a>`;
+      ${b.intro ? `<p class="intro">${b.intro}</p>` : ""}
+      <a class="btn" href="${b.purchaseUrl || b.target}" ${b.purchaseUrl ? 'target="_blank" rel="noopener noreferrer"' : ''}>${b.teaser ? "Explore Book" : "Buy Now"}</a>`;
   }
   progress.textContent = `${String(index+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
   spot.style.background = `radial-gradient(circle, ${b.glow || "rgba(251,231,176,.22)"}, transparent 62%)`;
@@ -559,10 +638,52 @@ function layout(){
   renderInfo();
 }
 
+function updatePublicationTheme(){
+  const b = books[index];
+  document.body.classList.toggle("theme-teenage", b.theme === "teenage");
+  document.body.classList.toggle("theme-ember", b.theme !== "teenage");
+
+  const isTeenage = b.id === "teenage-lessons";
+  const isEmberness = b.id === "emberness";
+  const displayBook = isTeenage ? b : SITE.books.find(book => book.id === "emberness");
+  document.getElementById("heroBuy").textContent = isTeenage ? "Buy TEENAGE LESSONS" : "Buy EMBERNESS";
+  document.getElementById("heroBuy").href = isTeenage ? b.purchaseUrl : "#buy";
+  if (isTeenage) { document.getElementById("heroBuy").setAttribute("target", "_blank"); document.getElementById("heroBuy").setAttribute("rel", "noopener noreferrer"); }
+  else { document.getElementById("heroBuy").removeAttribute("target"); document.getElementById("heroBuy").removeAttribute("rel"); }
+
+  document.getElementById("buyHeading").textContent = isTeenage ? "Get Your Copy of TEENAGE LESSONS" : "Get Your Copy of EMBERNESS";
+  document.getElementById("buySubtitle").textContent = isTeenage ? "The Flash Period · A short story by Isha Bhama." : "What Remains When Everything Changes. Available now in print and ebook.";
+  document.getElementById("buyNote").textContent = isTeenage ? "Available to buy on Amazon." : "Also available in print and ebook through the retailers above.";
+
+  document.getElementById("launchHeadline").textContent = isTeenage ? "TEENAGE LESSONS IS HERE." : "EMBERNESS IS HERE.";
+  document.getElementById("launchCopy").textContent = isTeenage ? "A new story. A different season of becoming." : "A new beginning. A story that is now yours to discover.";
+  document.getElementById("launchQuote").textContent = isTeenage ? "The Flash Period" : "“What remains when everything changes?”";
+
+  document.getElementById("featuredCover").src = isTeenage ? "teenage-lessons.jpg" : "emberness-cover.png";
+  document.getElementById("featuredCover").alt = isTeenage ? "TEENAGE LESSONS book cover" : "EMBERNESS book cover";
+  document.getElementById("featuredTitle").textContent = displayBook.title;
+  document.getElementById("featuredSubtitle").textContent = displayBook.subtitle || "";
+  document.getElementById("featuredMeta").textContent = isTeenage ? "A Short Story by Isha Bhama" : "Isha Bhama";
+  document.getElementById("featuredStatus").textContent = isTeenage ? "NOW AVAILABLE" : "OUT NOW · 25 DECEMBER 2026";
+  document.getElementById("featuredDescription").innerHTML = isTeenage ? "" : `
+    <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
+    <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
+    <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>`;
+  document.getElementById("featuredBuy").textContent = isTeenage ? "Buy on Amazon" : "Buy Now";
+  document.getElementById("featuredBuy").href = isTeenage ? b.purchaseUrl : "#buy";
+  if (isTeenage) { document.getElementById("featuredBuy").setAttribute("target", "_blank"); document.getElementById("featuredBuy").setAttribute("rel", "noopener noreferrer"); }
+  else { document.getElementById("featuredBuy").removeAttribute("target"); document.getElementById("featuredBuy").removeAttribute("rel"); }
+  document.getElementById("aboutBuy").textContent = isTeenage ? "Buy TEENAGE LESSONS" : "Buy EMBERNESS";
+  document.getElementById("aboutBuy").href = isTeenage ? b.purchaseUrl : "#buy";
+  if (isTeenage) { document.getElementById("aboutBuy").setAttribute("target", "_blank"); document.getElementById("aboutBuy").setAttribute("rel", "noopener noreferrer"); }
+  else { document.getElementById("aboutBuy").removeAttribute("target"); document.getElementById("aboutBuy").removeAttribute("rel"); }
+}
+
 function go(i){
   const n = books.length;
   index = (i % n + n) % n;
   layout();
+  updatePublicationTheme();
 }
 
 document.getElementById("next").addEventListener("click", () => go(index+1));
@@ -594,6 +715,7 @@ stage.addEventListener("pointermove", e => {
 });
 
 layout();
+updatePublicationTheme();
 
 /* Reveal on scroll: stagger related elements for a calm, cinematic entrance. */
 const revealTargets = document.querySelectorAll(".reveal, .buy-card, .chapter, #countdown > *, footer .closing, footer .links, footer .small");
@@ -675,70 +797,45 @@ updateScrollUI();
 /* Safety net for browsers that delay intersection callbacks. */
 setTimeout(() => revealTargets.forEach(el => el.classList.add("in")), 4500);
 
-/* ===== Christmas atmosphere: show only on 25 December 2026 (India time) ===== */
-(function christmasForOneDay(){
-  const indiaDate = new Intl.DateTimeFormat("en-CA", {
-    timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit"
-  }).format(new Date());
-
-  if (indiaDate !== "2026-12-25") return;
-
-  document.body.classList.add("christmas-day");
-
-  const lights = document.getElementById("christmasLights");
-  const lightColors = ["#e8c36a","#b94b42","#6d9a72","#f4e7c7","#d9b77a"];
-  for (let i = 0; i < 34; i++){
-    const bulb = document.createElement("i");
-    bulb.style.setProperty("--light-color", lightColors[i % lightColors.length]);
-    bulb.style.setProperty("--twinkle", `${1.3 + Math.random()*1.8}s`);
-    bulb.style.setProperty("--light-delay", `${Math.random()*2}s`);
-    lights.appendChild(bulb);
-  }
+/* ===== Christmas snowfall: only 25–26 December in India (IST) ===== */
+(function subtleChristmasSnow(){
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"Asia/Kolkata", day:"2-digit", month:"2-digit"
+  }).formatToParts(new Date());
+  const day = parts.find(p => p.type === "day")?.value;
+  const month = parts.find(p => p.type === "month")?.value;
+  if (month !== "12" || !["25","26"].includes(day)) return;
 
   const canvas = document.getElementById("christmasSnow");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas?.getContext("2d");
   if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.body.classList.add("christmas-day");
 
-  let width = 0, height = 0, flakes = [], frame = 0;
-  const count = Math.min(95, Math.floor(window.innerWidth / 14));
-
+  let width=0,height=0,flakes=[],raf=0,frame=0;
   function resize(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    flakes = Array.from({length:count}, () => ({
-      x:Math.random()*width, y:Math.random()*height,
-      r:1+Math.random()*2.2, speed:.35+Math.random()*.85,
-      drift:(Math.random()-.5)*.55, phase:Math.random()*Math.PI*2
-    }));
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+"px";canvas.style.height=height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(24,Math.max(12,Math.floor(width/65)));
+    flakes=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*1.2,s:.22+Math.random()*.38,drift:(Math.random()-.5)*.18,phase:Math.random()*6.28}));
   }
-
   function draw(){
     ctx.clearRect(0,0,width,height);
-    flakes.forEach(f => {
-      f.y += f.speed;
-      f.x += f.drift + Math.sin(frame*.012 + f.phase)*.22;
-      if (f.y > height + 5){ f.y = -5; f.x = Math.random()*width; }
-      if (f.x < -5) f.x = width + 5;
-      if (f.x > width + 5) f.x = -5;
-      ctx.beginPath();
-      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fillStyle = `rgba(255,248,229,${.32 + f.r*.18})`;
-      ctx.shadowBlur = 7;
-      ctx.shadowColor = "rgba(255,248,229,.55)";
-      ctx.fill();
-    });
-    ctx.shadowBlur = 0;
-    frame++;
-    requestAnimationFrame(draw);
+    for(const f of flakes){
+      f.y+=f.s;f.x+=f.drift+Math.sin(frame*.006+f.phase)*.08;
+      if(f.y>height+4){f.y=-4;f.x=Math.random()*width;}
+      if(f.x<-4)f.x=width+4;if(f.x>width+4)f.x=-4;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(255,255,255,.62)";ctx.fill();
+    }
+    frame++;raf=requestAnimationFrame(draw);
   }
-
-  resize();
-  window.addEventListener("resize", resize, {passive:true});
-  draw();
+  resize();window.addEventListener("resize",resize,{passive:true});draw();
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){cancelAnimationFrame(raf);}else if(!document.hidden){draw();}
+  });
 })();
 
 </script>
