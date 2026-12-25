@@ -134,18 +134,12 @@ section{position:relative;padding:120px 6vw}
 @media(max-width:1000px){.buy-grid{grid-template-columns:repeat(2,minmax(0,300px))}}
 @media(max-width:620px){.buy-grid{grid-template-columns:1fr}}
 
-/* Countdown */
+/* Launch announcement */
 #countdown{text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(217,183,122,.12),transparent 60%),linear-gradient(180deg,var(--warm-black),#1a140c 50%,var(--warm-black))}
-.cd{display:flex;justify-content:center;gap:clamp(18px,4vw,56px);margin:44px 0}
-.cd div{min-width:90px}
-.cd b{display:block;font-weight:300;font-size:clamp(2.6rem,7vw,5.5rem);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldPulse 3s ease-in-out infinite}
-.cd span{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold-deep)}
-.cd-title{font-size:clamp(1.3rem,3vw,2rem);letter-spacing:.1em;color:var(--gold);text-shadow:0 0 18px rgba(217,183,122,.35)}
+.launch-headline{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:.08em;margin:18px 0 12px}
+.launch-date{margin-top:18px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
+.launch-copy{max-width:650px;margin:12px auto 0;color:var(--beige);font-size:1.1rem}
 .cd-quote{font-style:normal;margin-top:18px;font-size:1.1rem;color:var(--beige)}
-.launched{display:none;font-size:clamp(2.2rem,6vw,4rem);letter-spacing:.08em}
-.launched.gold-text{display:none}
-.is-live .cd,.is-live .cd-title{display:none}
-.is-live .launched{display:block}
 
 /* Featured: EMBERNESS */
 #emberness{background:radial-gradient(ellipse at 20% 50%,rgba(217,183,122,.09),transparent 55%),linear-gradient(180deg,var(--warm-black),#1a130a 40%,var(--warm-black))}
@@ -231,6 +225,7 @@ footer .small a{color:var(--gold)}
   <img class="mark" src="ib-logo.png" alt="IB monogram">
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
+  <span class="launch-pill" style="margin-top:22px">NOW LIVE · 25 DECEMBER 2026</span>
   <a class="btn hero-buy" href="#buy">Buy EMBERNESS</a>
   <a class="scroll" href="#collection" aria-label="Scroll down"></a>
 </header>
@@ -259,8 +254,8 @@ footer .small a{color:var(--gold)}
 <section id="buy">
   <div class="reveal">
     <div class="eyebrow">Buy Now</div>
-    <h2>Own EMBERNESS</h2>
-    <p class="buy-sub">What Remains When Everything Changes.</p>
+    <h2>Get Your Copy of EMBERNESS</h2>
+    <p class="buy-sub">What Remains When Everything Changes. Available now in print and ebook.</p>
     <div class="buy-grid">
       <a class="buy-card" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener">
         <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img" src="np.png" alt="Notion Press"></span>
@@ -279,20 +274,14 @@ footer .small a{color:var(--gold)}
   </div>
 </section>
 
-<!-- Countdown -->
+<!-- Launch announcement -->
 <section id="countdown">
-  <div class="eyebrow">Launch</div>
-  <div class="cd-title" id="cdTitle">Days to EMBERNESS</div>
-  <div class="cd" id="cd">
-    <div><b id="d">00</b><span>Days</span></div>
-    <div><b id="h">00</b><span>Hours</span></div>
-    <div><b id="m">00</b><span>Minutes</span></div>
-    <div><b id="s">00</b><span>Seconds</span></div>
-  </div>
-  <div class="launched gold-text" id="launched">Now Available</div>
+  <div class="eyebrow">THE WAIT IS OVER</div>
+  <h2 class="launch-headline gold-text">EMBERNESS IS HERE.</h2>
+  <p class="launch-copy">A new beginning. A story that is now yours to discover.</p>
   <p class="cd-quote">&ldquo;What remains when everything changes?&rdquo;</p>
-  <p style="margin-top:14px"><span class="launch-pill">Coming to You Soon</span></p>
-  <p style="margin-top:14px"><a class="btn" href="#emberness">Discover EMBERNESS</a></p>
+  <p class="launch-date">Officially launched · 25 December 2026</p>
+  <p style="margin-top:28px"><a class="btn" href="#buy">Get Your Copy</a></p>
 </section>
 
 <!-- Featured: EMBERNESS -->
@@ -306,7 +295,7 @@ footer .small a{color:var(--gold)}
       <h2 class="title" style="margin-top:14px">EMBERNESS</h2>
       <div class="subtitle">What Remains When Everything Changes.</div>
       <div class="meta">Isha Bhama</div>
-      <span class="launch-pill">Launching 27 December 2026</span>
+      <span class="launch-pill">OUT NOW · 25 DECEMBER 2026</span>
       <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
       <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
       <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>
@@ -334,9 +323,8 @@ footer .small a{color:var(--gold)}
       </blockquote>
       <a class="btn ghost" href="#buy">Buy EMBERNESS</a>
       <div class="social" style="margin-top:28px">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="LinkedIn">IN</a>
-        <a href="#" aria-label="X">X</a>
+        <a href="https://www.instagram.com/ishabhama/" aria-label="Instagram">IG</a>
+        <a href="https://www.linkedin.com/in/isha-bhama-aa921a279/" aria-label="LinkedIn">IN</a>
       </div>
     </div>
   </div>
@@ -355,7 +343,6 @@ footer .small a{color:var(--gold)}
 <script>
 /* ==== CONTENT CONFIG: edit here to add or unlock books ==== */
 const SITE = {
-  launchDate: "2026-12-27T00:00:00+05:30",   // IST
   books: [
     {
       id: "emberness",
@@ -364,7 +351,7 @@ const SITE = {
       author: "Isha Bhama",
       intro: "An introspective exploration of what it means to exist, to become, to lose, to change and to remain.",
       cover: "emberness-cover.png",
-      status: "Launching 27 Dec 2026",
+      status: "Now Available",
       target: "#buy",
       glow: "rgba(251,231,176,.3)"
     },
@@ -409,26 +396,6 @@ for (let i = 0; i < 28; i++){
   p.style.cssText = `left:${Math.random()*100}%;--s:${s}px;--d:${10 + Math.random()*12}s;--delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*120}px`;
   dustEl.appendChild(p);
 }
-
-/* ==== Countdown ==== */
-const cdEl = document.getElementById("countdown");
-const target = new Date(SITE.launchDate).getTime();
-function tick(){
-  const diff = target - Date.now();
-  if (diff <= 0){
-    cdEl.classList.add("is-live");
-    document.getElementById("cdTitle").textContent = "EMBERNESS is now available";
-    return;
-  }
-  const pad = n => String(n).padStart(2,"0");
-  const d = Math.floor(diff/864e5), h = Math.floor(diff%864e5/36e5),
-        m = Math.floor(diff%36e5/6e4), s = Math.floor(diff%6e4/1e3);
-  document.getElementById("d").textContent = pad(d);
-  document.getElementById("h").textContent = pad(h);
-  document.getElementById("m").textContent = pad(m);
-  document.getElementById("s").textContent = pad(s);
-}
-tick(); setInterval(tick, 1000);
 
 
 /* ==== Bookshelf carousel ==== */
