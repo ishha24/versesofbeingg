@@ -117,6 +117,8 @@ section{position:relative;padding:120px 6vw}
 .hero-buy{animation:reveal 1.6s 2.4s forwards,goldSheen 5s linear 4s infinite}
 
 /* ===== Buy Now ===== */
+#collection{background:transparent;overflow:visible;position:relative}
+#about h2{background:none;-webkit-text-fill-color:initial;color:#f0dfc3}
 #buy{background:radial-gradient(ellipse at 50% 0%,rgba(251,231,176,.14),transparent 60%),linear-gradient(180deg,#0d0a06,#16110a 50%,#0d0a06);text-align:center;border-top:1px solid rgba(217,183,122,.25);border-bottom:1px solid rgba(217,183,122,.25)}
 #buy h2{font-size:clamp(2.4rem,6vw,4.2rem)}
 .buy-sub{font-size:1.1rem;color:var(--beige);letter-spacing:.06em;margin-top:-10px}
@@ -359,54 +361,756 @@ body.theme-teenage .author .portrait:after{background:linear-gradient(120deg,tra
 body.theme-teenage #embernessStores{display:none}
 body.theme-teenage #teenageStores{display:grid}
 @media(max-width:760px){nav .logo{transform:translateY(5px)}}
+
+/* =========================================================
+   VERSes OF BEINGG — cinematic burgundy editorial redesign
+   ========================================================= */
+:root{
+  --wine:#250708;--wine-deep:#100304;--wine-mid:#4a0d10;--ember:#9f321e;
+  --rust:#c15a32;--gold:#c99b58;--gold-light:#f1d8a6;--cream:#f3e6d0;
+  --paper:#e7d8c1;--muted:#bda991;--ink:#170607;
+}
+html{scroll-behavior:smooth;background:var(--wine-deep)}
+body{
+  background:var(--wine-deep);color:var(--cream);font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;line-height:1.65;overflow-x:hidden;
+}
+h1,h2,h3,h4,p,a,button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-nav{
+  position:absolute;top:0;left:0;right:0;height:142px;z-index:80;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:start;
+  padding:18px clamp(22px,5vw,84px);background:linear-gradient(180deg,rgba(12,2,3,.62),transparent);
+  border:0;border-image:none;background:transparent;backdrop-filter:none;box-shadow:none;
+}
+.nav-spacer{min-width:1px}
+.brand-lockup{
+  grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:4px;min-width:280px;text-align:center;position:relative;z-index:2;
+}
+.brand-lockup img{
+  width:auto;height:82px;max-width:110px;object-fit:contain;display:block;
+  filter:drop-shadow(0 4px 16px rgba(218,164,92,.35));
+}
+.brand-lockup span{
+  color:#f2dfc0;font-size:clamp(.88rem,1.45vw,1.15rem);letter-spacing:.34em;
+  line-height:1.3;white-space:nowrap;text-shadow:0 2px 12px #160405;
+}
+.brand-lockup i{
+  display:block;width: min(260px,75%);height:1px;margin-top:15px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative;
+}
+.brand-lockup i:after{
+  content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);
+  color:var(--gold-light);font-size:17px;background:transparent;padding:0 8px;
+}
+.nav-links{
+  grid-column:3;justify-self:end;display:flex;gap:clamp(16px,2.7vw,42px);
+  list-style:none;margin:13px 0 0;padding:0;align-items:center;
+  font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.nav-links a{color:#f1dfc5;opacity:.92;transition:color .25s,opacity .25s}
+.nav-links a:hover{color:var(--gold-light);opacity:1;text-shadow:0 0 15px rgba(221,174,104,.45)}
+.hero-home{
+  min-height:100vh;min-height:760px;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:stretch;justify-content:center;padding:0 clamp(24px,7vw,120px) 74px;
+  background:
+    radial-gradient(ellipse at 66% 47%,rgba(128,39,21,.48),transparent 34%),
+    radial-gradient(ellipse at 95% 26%,rgba(137,83,44,.28),transparent 30%),
+    radial-gradient(ellipse at 4% 80%,rgba(95,15,17,.5),transparent 40%),
+    linear-gradient(112deg,#160405 0%,#260708 43%,#180506 100%);
+}
+.hero-backdrop{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse at 55% 80%,rgba(170,62,32,.22),transparent 35%),
+  linear-gradient(90deg,rgba(7,1,2,.35),transparent 55%,rgba(8,2,2,.18));
+}
+.hero-home:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;
+  background-image:radial-gradient(rgba(236,194,130,.35) .6px,transparent .8px);
+  background-size:5px 5px;mask-image:linear-gradient(90deg,#000,transparent 78%);
+}
+.foliage-decor{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  z-index:0;pointer-events:none;opacity:.72;mix-blend-mode:screen;
+}
+.ember-announcement{
+  position:absolute;top:154px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;z-index:5;white-space:nowrap;
+  padding:8px 16px;border:1px solid rgba(201,155,88,.42);border-radius:999px;
+  background:rgba(18,3,4,.72);backdrop-filter:blur(12px);
+  color:#e9d6b8;font-family:Arial,sans-serif;font-size:.72rem;letter-spacing:.045em;
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+  animation:announcement-in .8s .25s both;
+}
+.ember-announcement strong{color:var(--gold-light);letter-spacing:.13em}
+.announcement-divider{padding:0 6px;color:var(--gold)}
+.ember-announcement a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+.ember-announcement button{color:#cdb99d;font-size:1.15rem;line-height:1;margin-left:2px;padding:0 2px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#d66a43;box-shadow:0 0 0 4px rgba(214,106,67,.13),0 0 12px #d66a43}
+@keyframes announcement-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+.hero-brand-spacer{height:210px;flex:0 0 210px;pointer-events:none}
+.hero-layout{
+  width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);
+  align-items:center;gap:clamp(32px,7vw,110px);position:relative;z-index:2;
+}
+.hero-copy{max-width:620px;padding:22px 0 32px;animation:copy-enter 1s .18s both}
+@keyframes copy-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-size:.84rem;letter-spacing:.34em;text-transform:uppercase;color:#d8b98b;margin-bottom:18px}
+.hero-copy h1{
+  font-size:clamp(3.4rem,6.3vw,6.3rem);line-height:.98;letter-spacing:.085em;font-weight:400;
+  color:#f0dfc3;text-transform:uppercase;text-shadow:0 5px 35px rgba(0,0,0,.3);margin:0;
+}
+.hero-subtitle{font-size:clamp(1.35rem,2.3vw,2rem);font-style:italic;color:#e4c99f;margin-top:18px;letter-spacing:.025em}
+.hero-ornament{display:flex;align-items:center;gap:12px;width:260px;margin:22px 0 22px;color:var(--gold)}
+.hero-ornament span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-ornament span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-ornament b{font-size:16px;font-weight:400}
+.hero-description{max-width:520px;color:#e4d5c1;font-size:clamp(1rem,1.4vw,1.18rem);line-height:1.55;margin:0 0 30px}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:18px;padding:13px 32px;min-width:210px;justify-content:center;
+  border:1px solid #f0c16d;border-radius:999px;background:linear-gradient(110deg,#9b5b16,#bd791e 48%,#8c4b13);
+  color:#fff0d4;font-family:Georgia,serif;font-size:.94rem;font-weight:700;letter-spacing:.18em;
+  box-shadow:0 10px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.18);
+  transition:transform .3s,box-shadow .3s,filter .3s;
+}
+.hero-cta span{font-size:1.25rem;transition:transform .3s}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(172,89,24,.28);filter:brightness(1.12)}
+.hero-cta:hover span{transform:translateX(5px)}
+.hero-visual{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:8px 0 0;animation:visual-enter 1.15s .25s both}
+@keyframes visual-enter{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.book-stage{
+  width:min(100%,500px);height:clamp(420px,48vw,590px);position:relative;display:flex;align-items:center;justify-content:center;
+  perspective:1400px;
+}
+.book-glow{
+  position:absolute;width:88%;height:74%;left:6%;top:15%;
+  background:radial-gradient(ellipse,rgba(196,82,40,.42),rgba(107,25,19,.12) 48%,transparent 72%);
+  filter:blur(22px);pointer-events:none;animation:book-glow 5s ease-in-out infinite alternate;
+}
+@keyframes book-glow{to{transform:scale(1.08);opacity:.72}}
+.book-pedestal{
+  position:absolute;bottom:7%;left:-7%;right:-12%;height:15%;
+  background:linear-gradient(180deg,#80634c 0%,#4a3024 42%,#20110d 100%);
+  border-radius:4px 4px 15px 15px;transform:perspective(700px) rotateX(7deg);
+  box-shadow:0 26px 36px rgba(0,0,0,.52),inset 0 2px 3px rgba(255,220,174,.3);
+}
+.book-pedestal:before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:linear-gradient(90deg,#a17d5d,#d0a57a 35%,#78533b 75%,#a07c5d);border-radius:4px}
+.hero-book-cover{
+  position:relative;z-index:2;height:82%;max-width:78%;width:auto;object-fit:contain;
+  filter:drop-shadow(24px 28px 22px rgba(0,0,0,.58));
+  transform:perspective(1200px) rotateY(-7deg) rotateX(1deg);
+  transition:opacity .3s,transform .7s cubic-bezier(.2,.75,.2,1),filter .5s;
+  animation:book-float 6s ease-in-out infinite;
+}
+@keyframes book-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.hero-book-cover.is-changing{opacity:0;transform:perspective(1200px) rotateY(8deg) translateY(12px)}
+.coming-soon-cover{
+  z-index:2;position:relative;width:270px;height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;border:1px solid rgba(222,186,130,.5);background:linear-gradient(145deg,#381015,#120507);
+  box-shadow:24px 28px 22px rgba(0,0,0,.58);color:#f0dfc3;text-align:center;
+}
+.coming-soon-cover[hidden]{display:none}
+.coming-soon-cover strong{font-size:2rem;letter-spacing:.13em;line-height:1.25}
+.coming-soon-cover small{letter-spacing:.3em;color:#d8b98b}
+.coming-mark{font-size:2rem;color:var(--gold)}
+.hero-carousel-controls{display:flex;align-items:center;justify-content:center;gap:17px;margin-top:-4px;z-index:4}
+.carousel-arrow{
+  width:38px;height:38px;border:1px solid rgba(225,190,137,.52);border-radius:50%;
+  color:#f1dfc2;font-size:1.15rem;display:grid;place-items:center;transition:background .25s,transform .25s;
+}
+.carousel-arrow:hover{background:rgba(207,150,80,.2);transform:scale(1.08)}
+.carousel-pagination{display:flex;align-items:center;gap:8px}
+.carousel-dot{width:7px;height:7px;border-radius:50%;background:rgba(231,208,173,.38);border:0;padding:0;transition:width .3s,background .3s}
+.carousel-dot.active{width:23px;border-radius:9px;background:var(--gold-light)}
+.carousel-count{font-family:Arial,sans-serif;font-size:.68rem;letter-spacing:.14em;color:#cbb69a;margin:0 3px}
+.hero-visual-caption{font-family:Arial,sans-serif;color:#c9ae88;letter-spacing:.2em;font-size:.62rem;text-transform:uppercase;margin-top:12px}
+.hero-scroll{position:absolute;bottom:25px;left:50%;width:28px;height:42px;border:1px solid rgba(223,189,137,.48);border-radius:20px;display:grid;place-items:center;z-index:3}
+.hero-scroll span{width:3px;height:8px;border-radius:4px;background:#e8d1a9;animation:scroll-dot 1.6s ease-in-out infinite}
+@keyframes scroll-dot{0%,100%{transform:translateY(-5px);opacity:.35}50%{transform:translateY(5px);opacity:1}}
+/* Keep the rest of the site in one cohesive burgundy / antique-gold palette. */
+#buy{background:radial-gradient(ellipse at 50% 0%,rgba(154,53,33,.22),transparent 60%),linear-gradient(180deg,#170405,#2b090b 50%,#170405);border-color:rgba(201,155,88,.25)}
+#buy h2,.author h2{color:#f0dfc3}
+#buy h2{background:none;-webkit-text-fill-color:initial}
+.buy-card{border-color:rgba(219,177,115,.48);background:linear-gradient(160deg,rgba(110,35,26,.42),rgba(8,2,3,.7));}
+.buy-card:hover{background:linear-gradient(160deg,rgba(147,57,34,.5),rgba(8,2,3,.75))}
+#countdown{background:radial-gradient(ellipse at 50% 40%,rgba(151,45,28,.2),transparent 60%),linear-gradient(180deg,#100304,#2a080b 50%,#100304)}
+#emberness{background:radial-gradient(ellipse at 20% 50%,rgba(142,43,28,.2),transparent 55%),linear-gradient(180deg,#100304,#26080a 40%,#100304)}
+#about{background:#160506}
+footer{background:linear-gradient(180deg,#0b0203,#190506);border-color:rgba(201,155,88,.3)}
+#countdown .launch-headline{color:#f0dfc3;-webkit-text-fill-color:initial;background:none}
+#featuredTitle{color:var(--gold-light);-webkit-text-fill-color:initial;background:none}
+#featuredSubtitle{color:#e6cba1}
+#featuredDescription p{color:#e4d5c1}
+#buy .buy-grid[hidden]{display:none!important}
+#buy .buy-grid{margin-top:42px}
+.site-nav.scrolled{background:rgba(18,3,4,.92);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .site-nav{height:130px;padding:12px 22px;grid-template-columns:1fr auto}
+ .brand-lockup{grid-column:1;justify-self:start;align-items:flex-start;min-width:0}
+ .brand-lockup img{height:55px}
+ .brand-lockup span{font-size:.7rem;letter-spacing:.2em}
+ .brand-lockup i{width:170px;margin-top:8px}
+ .nav-links{grid-column:2;gap:14px;font-size:.68rem;margin-top:16px}
+ .hero-home{padding-left:6vw;padding-right:6vw;min-height:720px}
+ .hero-brand-spacer{height:180px;flex-basis:180px}
+ .hero-layout{grid-template-columns:1fr 1fr;gap:20px}
+ .hero-copy h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+ .book-stage{height:460px}
+ .hero-description{font-size:1rem}
+}
+@media(max-width:620px){
+ .site-nav{height:122px;display:flex;justify-content:center;padding:10px 14px}
+ .brand-lockup{position:absolute;left:16px;top:10px;align-items:flex-start}
+ .brand-lockup img{height:42px}
+ .brand-lockup span{font-size:.55rem;letter-spacing:.14em}
+ .brand-lockup i{width:130px;margin-top:4px}
+ .nav-links{position:absolute;right:14px;top:15px;gap:10px;font-size:.55rem;letter-spacing:.04em;margin:0}
+ .nav-links li:nth-child(4){display:none}
+ .hero-home{min-height:0;padding:0 22px 68px;display:block}
+ .hero-brand-spacer{height:190px}
+ .ember-announcement{top:132px;max-width:calc(100% - 30px);font-size:.58rem;gap:7px;padding:7px 10px}
+ .ember-announcement a{display:none}
+ .hero-layout{display:flex;flex-direction:column;gap:6px}
+ .hero-copy{width:100%;padding:16px 0 0;text-align:center}
+ .hero-eyebrow{font-size:.68rem;margin-bottom:12px}
+ .hero-copy h1{font-size:clamp(2.65rem,13vw,4rem);line-height:1.02}
+ .hero-subtitle{font-size:1.35rem;margin-top:10px}
+ .hero-ornament{margin:15px auto;width:190px}
+ .hero-description{font-size:.98rem;margin:0 auto 18px;max-width:440px}
+ .hero-cta{padding:11px 25px;min-width:180px;font-size:.82rem}
+ .hero-visual{width:100%;padding-top:0}
+ .book-stage{height:390px;width:100%}
+ .hero-book-cover{height:82%;max-width:76%}
+ .book-pedestal{left:2%;right:2%;bottom:6%;height:13%}
+ .hero-carousel-controls{margin-top:0}
+ .hero-scroll{display:none}
+ .foliage-decor{opacity:.46}
+ section{padding:82px 7vw}
+ .buy-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
+
+/* ===== Per-book visual identity: high-contrast editorial monochrome for TEENAGE LESSONS ===== */
+body.theme-teenage{
+  --warm-black:#ecebed;--charcoal:#29272b;--ivory:#242226;--beige:#5c5860;
+  --gold:#77717c;--gold-hi:#29262d;--gold-deep:#55505a;--grey:#77727a;
+  background:#eeedef!important;color:#242226!important;
+}
+body.theme-teenage .site-nav{
+  background:linear-gradient(180deg,rgba(244,243,244,.97),rgba(238,237,239,.88));
+  border-bottom:1px solid rgba(47,43,50,.14);box-shadow:0 8px 28px rgba(25,22,28,.08)
+}
+body.theme-teenage .site-nav.scrolled{background:rgba(242,241,243,.96);box-shadow:0 8px 28px rgba(25,22,28,.12)}
+body.theme-teenage .brand-lockup{color:#242226}
+body.theme-teenage .brand-lockup img{filter:drop-shadow(0 2px 5px rgba(0,0,0,.18))}
+body.theme-teenage .nav-links a{color:#29262d}
+body.theme-teenage .nav-links a:hover{color:#000;text-shadow:none}
+body.theme-teenage .hero-home{background:linear-gradient(135deg,#f1f0f1 0%,#e2e0e3 52%,#f5f4f5 100%);color:#242226}
+body.theme-teenage .hero-backdrop{
+  background:
+    radial-gradient(ellipse at 72% 48%,rgba(255,255,255,.95),transparent 48%),
+    radial-gradient(ellipse at 15% 80%,rgba(188,184,193,.32),transparent 48%),
+    linear-gradient(135deg,#f3f2f3,#dcdade 55%,#f4f3f4);
+}
+body.theme-teenage .hero-backdrop:after{background:linear-gradient(90deg,rgba(246,245,246,.12),rgba(255,255,255,.1))}
+body.theme-teenage .hero-copy h1,
+body.theme-teenage .hero-title{color:#222026!important;-webkit-text-fill-color:#222026!important;text-shadow:none;background:none}
+body.theme-teenage .hero-eyebrow{color:#59545e;text-shadow:none}
+body.theme-teenage .hero-subtitle{color:#49454d;text-shadow:none}
+body.theme-teenage .hero-description{color:#49454d}
+body.theme-teenage .hero-ornament span{background:#77717b}
+body.theme-teenage .hero-ornament b{color:#4b4650;text-shadow:none}
+body.theme-teenage .hero-cta{
+  color:#f7f6f7;background:linear-gradient(110deg,#29262d,#4a4650 52%,#242127);
+  border:1px solid #77717b;box-shadow:0 10px 28px rgba(25,22,28,.2)
+}
+body.theme-teenage .hero-cta:hover{box-shadow:0 14px 34px rgba(25,22,28,.26);filter:brightness(1.12)}
+body.theme-teenage .book-glow{background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(180,176,184,.35) 48%,transparent 72%)}
+body.theme-teenage .book-pedestal{background:linear-gradient(180deg,#c8c5ca,#8e8992 42%,#5e5962);box-shadow:0 26px 36px rgba(0,0,0,.22),inset 0 2px 3px rgba(255,255,255,.65)}
+body.theme-teenage .book-pedestal:before{background:linear-gradient(90deg,#aaa5ae,#eeedf0 35%,#8d8791 75%,#b9b5bc)}
+body.theme-teenage .hero-carousel-controls .carousel-arrow{color:#29262d;border-color:rgba(45,41,49,.4)}
+body.theme-teenage .carousel-dot{background:rgba(45,41,49,.3)}
+body.theme-teenage .carousel-dot.active{background:#343039}
+body.theme-teenage .carousel-count,body.theme-teenage .hero-visual-caption{color:#514c55}
+body.theme-teenage .ember-announcement{background:rgba(255,255,255,.82);color:#29262d;border-color:rgba(50,46,54,.2);box-shadow:0 8px 25px rgba(0,0,0,.08)}
+body.theme-teenage .ember-announcement a{color:#29262d}
+body.theme-teenage .live-dot{background:#55505a;box-shadow:0 0 0 4px rgba(85,80,90,.12)}
+body.theme-teenage #buy,
+body.theme-teenage #countdown,
+body.theme-teenage #emberness,
+body.theme-teenage #about,
+body.theme-teenage footer{
+  background:linear-gradient(180deg,#f0eff1,#e4e2e6 52%,#f3f2f3)!important;
+  color:#28252c!important;border-color:rgba(50,46,54,.16)
+}
+body.theme-teenage #buy h2,
+body.theme-teenage #countdown h2,
+body.theme-teenage #emberness h2,
+body.theme-teenage #about h2,
+body.theme-teenage footer .closing{
+  color:#28252c!important;-webkit-text-fill-color:#28252c!important;background:none;text-shadow:none
+}
+body.theme-teenage .eyebrow,
+body.theme-teenage .launch-pill,
+body.theme-teenage .feature .subtitle,
+body.theme-teenage .author .role{color:#55505a!important;text-shadow:none}
+body.theme-teenage .buy-sub,
+body.theme-teenage .launch-copy,
+body.theme-teenage .cd-quote,
+body.theme-teenage .feature p,
+body.theme-teenage .author p,
+body.theme-teenage .author blockquote,
+body.theme-teenage #featuredDescription p{color:#48444c!important}
+body.theme-teenage .buy-card{
+  background:linear-gradient(150deg,#fff,#e7e5e9)!important;
+  border:1px solid rgba(49,45,53,.22);box-shadow:0 12px 30px rgba(30,26,34,.08);color:#29262d
+}
+body.theme-teenage .buy-card:hover{background:linear-gradient(150deg,#fff,#dedbe1)!important}
+body.theme-teenage .buy-cta{color:#29262d}
+body.theme-teenage .feature .title,
+body.theme-teenage .sig{color:#28252c!important;-webkit-text-fill-color:#28252c!important;background:none;text-shadow:none;filter:none}
+body.theme-teenage .feature .cover img{box-shadow:0 30px 70px rgba(20,18,24,.25),0 0 0 1px rgba(40,36,45,.2);filter:none}
+body.theme-teenage .feature .cover:before{background:radial-gradient(circle,rgba(255,255,255,.85),transparent 65%)}
+body.theme-teenage .chapter{border-color:rgba(45,41,49,.2)}
+body.theme-teenage .chapter .name,body.theme-teenage .chapter .body p{color:#302c34}
+body.theme-teenage .chapter .theme{color:#716b75}
+body.theme-teenage .chapter .num,body.theme-teenage .chapter .plus{color:#514c55;text-shadow:none}
+body.theme-teenage .social a{color:#29262d;border-color:rgba(45,41,49,.35);box-shadow:none}
+body.theme-teenage footer .links a,body.theme-teenage footer .small,body.theme-teenage footer .small a{color:#514c55}
+body.theme-teenage .btn{background:#302c34;color:#f7f6f7;border-color:#302c34}
+body.theme-teenage .btn.ghost{background:transparent;color:#302c34;border-color:#68626d}
+body.theme-teenage .foliage-decor{opacity:.16;filter:grayscale(1)}
+body.theme-teenage .hero-scroll{border-color:rgba(45,41,49,.35)}
+body.theme-teenage .hero-scroll span{background:#514c55}
+body.theme-teenage .scroll-progress{background:rgba(45,41,49,.12)}
+body.theme-teenage .scroll-progress span{background:linear-gradient(90deg,#55505a,#aaa5ae)}
+body.theme-teenage ::selection{background:#4c4751;color:white}
+
 </style>
+
+<style>
+.announcement-dismissed{opacity:0!important;pointer-events:none!important;transition:opacity .35s}
+.copy-refresh{animation:copy-enter .55s both}
+.seasonal-snow{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+</style>
+
+
+<style id="teenage-midnight-theme">
+/* Teenage Lessons: midnight indigo theme inspired by the blue, violet and teal cover */
+body.theme-teenage{
+  --charcoal:#11172d;--warm-black:#090e1d;--beige:#c5c8dc;--ivory:#f2f2fb;
+  --bronze:#4d79b9;--gold:#62c8df;--gold-hi:#c4f2ff;--gold-deep:#7966c9;--grey:#9ba6c5;
+  color:#f2f2fb;background:#090e1d;
+  background-image:radial-gradient(ellipse at 18% 12%,rgba(47,91,160,.22),transparent 36%),radial-gradient(ellipse at 85% 75%,rgba(105,64,166,.18),transparent 38%);
+}
+body.theme-teenage nav.site-nav{background:linear-gradient(180deg,rgba(8,13,29,.97),rgba(12,18,39,.88));border-color:rgba(117,164,220,.24);box-shadow:0 10px 35px rgba(0,0,0,.32)}
+body.theme-teenage nav a,body.theme-teenage nav ul a,body.theme-teenage .brand-lockup,
+body.theme-teenage .brand-lockup span{color:#f2f2fb!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+body.theme-teenage nav ul a:hover{color:#8feaff!important;text-shadow:0 0 16px rgba(98,200,223,.42)}
+body.theme-teenage nav .logo img,body.theme-teenage .brand-lockup img{filter:drop-shadow(0 2px 9px rgba(111,190,255,.28))}
+body.theme-teenage .hero{background:radial-gradient(ellipse at 72% 45%,rgba(40,91,158,.34),transparent 42%),radial-gradient(ellipse at 30% 82%,rgba(104,61,166,.22),transparent 42%),linear-gradient(135deg,#090e1d,#141b38 55%,#0b1125)}
+body.theme-teenage .hero .glow{background:radial-gradient(circle at 72% 42%,rgba(83,173,220,.18),transparent 48%),radial-gradient(circle at 18% 80%,rgba(119,83,190,.2),transparent 48%)}
+body.theme-teenage .hero .dust i{background:radial-gradient(circle,#e7fbff,#66cce8 55%,transparent 75%);box-shadow:0 0 9px rgba(102,204,232,.48)}
+body.theme-teenage .hero h1,body.theme-teenage h2,body.theme-teenage .info h3,
+body.theme-teenage .feature .title,body.theme-teenage .sig{
+  background:linear-gradient(100deg,#f2f2fb 0%,#9eeaff 48%,#c5b6ff 72%,#f2f2fb 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(95,164,220,.18));
+}
+body.theme-teenage .hero p.tag,body.theme-teenage .info .sub,body.theme-teenage .feature .subtitle,
+body.theme-teenage .feature p,body.theme-teenage .eyebrow,body.theme-teenage .launch-date,
+body.theme-teenage .launch-copy,body.theme-teenage .cd-quote,body.theme-teenage .buy-sub,
+body.theme-teenage .buy-note,body.theme-teenage .author .role{color:#b9c6e5!important;text-shadow:0 0 14px rgba(98,200,223,.16)}
+body.theme-teenage .launch-pill{background:rgba(31,68,112,.42);border-color:rgba(98,200,223,.55);color:#d8f7ff;box-shadow:0 0 22px rgba(68,160,207,.16)}
+body.theme-teenage .btn,body.theme-teenage .hero-buy{background:linear-gradient(110deg,#315eaa,#654eaa 55%,#267e9b);border:1px solid #8feaff;color:#fff;box-shadow:0 8px 28px rgba(30,112,166,.25),inset 0 0 18px rgba(255,255,255,.08)}
+body.theme-teenage .btn:hover,body.theme-teenage .hero-buy:hover{background:linear-gradient(110deg,#3979c7,#7862c8 55%,#269bb6);color:#fff;box-shadow:0 10px 34px rgba(66,172,218,.34)}
+body.theme-teenage .btn.ghost{background:transparent;color:#c9f5ff;border-color:#62c8df}
+body.theme-teenage .scroll{background:linear-gradient(#8feaff,transparent);box-shadow:0 0 10px rgba(98,200,223,.4)}
+body.theme-teenage #collection,body.theme-teenage #buy,body.theme-teenage #countdown,
+body.theme-teenage #emberness,body.theme-teenage #philosophy,body.theme-teenage #about,
+body.theme-teenage footer{
+  color:#f2f2fb;background:radial-gradient(ellipse at 50% 0%,rgba(47,91,160,.18),transparent 52%),linear-gradient(180deg,#0d142b,#111a35 58%,#0a1022);
+  border-color:rgba(111,164,220,.2);
+}
+body.theme-teenage .scene{background:radial-gradient(ellipse at 50% 72%,#24345d 0%,#151f3d 52%,#0b1228 100%);box-shadow:0 0 0 1px rgba(117,180,230,.22),0 35px 75px rgba(0,0,0,.42)}
+body.theme-teenage .scene::after{background:radial-gradient(ellipse at 50% 79%,transparent 25%,rgba(0,0,0,.38) 100%)}
+body.theme-teenage .stage .spot{background:radial-gradient(circle,rgba(99,190,230,.28),transparent 65%)}
+body.theme-teenage .slot .spine{background:linear-gradient(90deg,#1b2d55,#5d65a8 50%,#172647)}
+body.theme-teenage .slot.active .front{box-shadow:0 25px 55px rgba(0,0,0,.48),0 0 42px rgba(73,166,220,.24),inset 0 0 0 1px rgba(160,220,255,.24)}
+body.theme-teenage .slot .face{background:linear-gradient(160deg,#1d2c51,#25305b 70%);border-color:rgba(117,180,230,.3);box-shadow:inset 0 0 35px rgba(91,151,211,.1)}
+body.theme-teenage .slot .face h4{color:#f2f2fb;text-shadow:0 0 14px rgba(98,200,223,.25)}
+body.theme-teenage .slot .face small,body.theme-teenage .slot .tag{color:#c6eaff}
+body.theme-teenage .slot .tag{background:rgba(9,15,34,.82);border-color:rgba(98,200,223,.42);box-shadow:0 0 12px rgba(98,200,223,.12)}
+body.theme-teenage .arrow{border-color:rgba(98,200,223,.55);color:#d8f7ff;box-shadow:0 0 14px rgba(98,200,223,.16)}
+body.theme-teenage .arrow:hover{background:rgba(98,200,223,.12);box-shadow:0 0 22px rgba(98,200,223,.28)}
+body.theme-teenage .progress,body.theme-teenage .chapter .num,body.theme-teenage .chapter .plus{color:#75d9ef;text-shadow:0 0 12px rgba(98,200,223,.22)}
+body.theme-teenage .info .author,body.theme-teenage .info .intro,body.theme-teenage #philosophy p,
+body.theme-teenage .author p,body.theme-teenage .author blockquote,body.theme-teenage .chapter .body p,
+body.theme-teenage .chapter .theme{color:#c1cbe2!important}
+body.theme-teenage .buy-card{background:linear-gradient(145deg,rgba(31,48,86,.96),rgba(18,29,56,.98));border:1px solid rgba(98,200,223,.28);box-shadow:0 14px 36px rgba(0,0,0,.28),inset 0 0 24px rgba(86,139,205,.08);color:#f2f2fb}
+body.theme-teenage .buy-card:hover{background:linear-gradient(145deg,rgba(43,67,116,.98),rgba(26,40,76,.98));box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 22px rgba(98,200,223,.12)}
+body.theme-teenage .buy-store{color:#f2f2fb;text-shadow:0 0 14px rgba(98,200,223,.18)}
+body.theme-teenage .buy-store small{color:#aebfe2}
+body.theme-teenage .buy-cta{background:linear-gradient(100deg,#315eaa,#654eaa);color:#fff}
+body.theme-teenage .buy-card:hover .buy-cta{background:linear-gradient(100deg,#3979c7,#7862c8)}
+body.theme-teenage .feature .cover img{box-shadow:0 35px 75px rgba(0,0,0,.5),0 0 38px rgba(67,156,216,.16),0 0 0 1px rgba(117,180,230,.25)}
+body.theme-teenage .feature .meta{color:#83d8ed}
+body.theme-teenage .quote{background:linear-gradient(100deg,#c5c8dc,#8feaff 50%,#c5b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-teenage .chapter{border-color:rgba(117,164,220,.22)}
+body.theme-teenage .chapter:hover{background:linear-gradient(90deg,transparent,rgba(98,200,223,.08),transparent)}
+body.theme-teenage .chapter .name{color:#f2f2fb}
+body.theme-teenage .author blockquote{border-color:#62c8df;box-shadow:-6px 0 18px -10px rgba(98,200,223,.42)}
+body.theme-teenage .author blockquote cite{color:#8feaff}
+body.theme-teenage .social a{border-color:rgba(98,200,223,.48);color:#e4faff;box-shadow:0 0 12px rgba(98,200,223,.12)}
+body.theme-teenage .social a:hover{background:rgba(98,200,223,.12);box-shadow:0 0 20px rgba(98,200,223,.24)}
+body.theme-teenage footer .closing{color:#c5d4f0;text-shadow:0 0 14px rgba(98,200,223,.16)}
+body.theme-teenage footer .links a,body.theme-teenage footer .small,body.theme-teenage footer .small a{color:#c2cce2}
+body.theme-teenage .scroll-progress{background:rgba(98,200,223,.12)}
+body.theme-teenage .scroll-progress span{background:linear-gradient(90deg,#315eaa,#62c8df,#9b83e5);box-shadow:0 0 12px rgba(98,200,223,.34)}
+body.theme-teenage .foliage-decor{opacity:.07;filter:saturate(.55) hue-rotate(170deg)}
+body.theme-teenage ::selection{background:#315eaa;color:#fff}
+</style>
+
+
+
+<style id="teenage-library-theme">
+/* Teenage Lessons: bright, imaginative library / learning-room identity.
+   EMBERNESS keeps its original burgundy palette. */
+body.theme-teenage{
+  --warm-black:#f7f1ee;--charcoal:#33233f;--ivory:#30223d;--beige:#51465b;
+  --bronze:#b88745;--gold:#b78622;--gold-hi:#49335f;--gold-deep:#bd477b;--grey:#75677e;
+  color:#33233f!important;background:#f8f3ef!important;
+  background-image:radial-gradient(circle at 12% 18%,rgba(255,221,234,.55),transparent 28%),radial-gradient(circle at 88% 78%,rgba(218,226,255,.5),transparent 30%)!important;
+}
+/* Keep the centered publisher identity and navigation crisp on a warm ivory bar. */
+body.theme-teenage .site-nav,
+body.theme-teenage .site-nav.scrolled{
+  background:rgba(250,246,242,.94)!important;border-bottom:1px solid rgba(83,58,91,.14)!important;
+  box-shadow:0 8px 28px rgba(54,35,61,.09)!important;backdrop-filter:blur(14px)
+}
+body.theme-teenage .brand-lockup span,
+body.theme-teenage .nav-links a,
+body.theme-teenage .site-nav a{color:#392746!important;text-shadow:none!important}
+body.theme-teenage .brand-lockup img,
+body.theme-teenage nav .logo img{filter:drop-shadow(0 2px 5px rgba(53,35,61,.18))!important}
+body.theme-teenage .brand-lockup i{background:linear-gradient(90deg,transparent,#c59a51,transparent)!important}
+body.theme-teenage .brand-lockup i:after{color:#b78622!important}
+body.theme-teenage .nav-links a:hover{color:#b23c78!important}
+
+/* Hero uses the supplied whimsical library image. */
+body.theme-teenage .hero-home{
+  color:#33233f!important;
+  background:#f5eee9 url("teenage-library-bg.webp") center center/cover no-repeat!important;
+}
+body.theme-teenage .hero-backdrop{
+  z-index:0!important;inset:0!important;
+  background:linear-gradient(90deg,rgba(255,250,247,.82) 0%,rgba(255,250,247,.56) 44%,rgba(255,250,247,.18) 100%),linear-gradient(180deg,rgba(255,250,247,.12),rgba(255,250,247,.22))!important;
+}
+body.theme-teenage .hero-home:before{opacity:.12!important;background-image:radial-gradient(rgba(123,83,139,.28) .7px,transparent .9px)!important}
+body.theme-teenage .foliage-decor{opacity:0!important}
+body.theme-teenage .hero-copy{
+  position:relative;z-index:3;padding:clamp(22px,3vw,38px);border:1px solid rgba(255,255,255,.62);
+  border-radius:22px;background:rgba(255,250,247,.72);backdrop-filter:blur(10px);
+  box-shadow:0 18px 48px rgba(71,49,74,.12)
+}
+body.theme-teenage .hero-eyebrow{color:#a23d78!important;text-shadow:none!important;font-weight:700}
+body.theme-teenage .hero-copy h1,
+body.theme-teenage .hero-title{color:#352344!important;-webkit-text-fill-color:#352344!important;background:none!important;text-shadow:0 2px 0 rgba(255,255,255,.55)!important;filter:none!important}
+body.theme-teenage .hero-subtitle{color:#654b78!important}
+body.theme-teenage .hero-description{color:#44374e!important}
+body.theme-teenage .hero-ornament{color:#bd8b24!important}
+body.theme-teenage .hero-ornament span{background:linear-gradient(90deg,transparent,#c69b45)!important}
+body.theme-teenage .hero-ornament span:last-child{background:linear-gradient(90deg,#c69b45,transparent)!important}
+body.theme-teenage .hero-cta{
+  color:#fff!important;background:linear-gradient(110deg,#633c78,#a44278 58%,#c16c91)!important;
+  border:1px solid #e5b4c9!important;box-shadow:0 10px 26px rgba(110,55,112,.24),inset 0 1px rgba(255,255,255,.3)!important
+}
+body.theme-teenage .hero-cta:hover{filter:brightness(1.08);box-shadow:0 14px 34px rgba(110,55,112,.3)!important}
+body.theme-teenage .book-glow{background:radial-gradient(ellipse,rgba(244,198,218,.68),rgba(214,197,236,.32) 48%,transparent 72%)!important}
+body.theme-teenage .book-pedestal{background:linear-gradient(180deg,#f4e8df,#d4c2bd 48%,#9c7f7a)!important;box-shadow:0 24px 34px rgba(70,48,55,.2),inset 0 2px 4px rgba(255,255,255,.8)!important}
+body.theme-teenage .book-pedestal:before{background:linear-gradient(90deg,#b58b79,#fff0e5 35%,#b88d82 75%,#e7d0c5)!important}
+body.theme-teenage .hero-book-cover{filter:drop-shadow(18px 22px 20px rgba(44,31,53,.34))!important}
+body.theme-teenage .coming-soon-cover{background:linear-gradient(145deg,#f5eaf2,#ddd5ed)!important;color:#40304d!important;border-color:#c6a8c9!important}
+body.theme-teenage .coming-soon-cover small{color:#a23d78!important}
+body.theme-teenage .coming-mark{color:#bd8b24!important}
+body.theme-teenage .carousel-arrow{color:#49335f!important;border-color:rgba(73,51,95,.42)!important;background:rgba(255,250,247,.66)!important}
+body.theme-teenage .carousel-arrow:hover{background:#fff!important;box-shadow:0 6px 18px rgba(73,51,95,.15)!important}
+body.theme-teenage .carousel-dot{background:rgba(73,51,95,.28)!important}
+body.theme-teenage .carousel-dot.active{background:#b4437c!important}
+body.theme-teenage .carousel-count,body.theme-teenage .hero-visual-caption{color:#554361!important;text-shadow:none!important}
+body.theme-teenage .hero-scroll{border-color:rgba(73,51,95,.4)!important}
+body.theme-teenage .hero-scroll span{background:#a44379!important}
+
+/* The rest of the page becomes a coordinated warm study-room palette. */
+body.theme-teenage #buy,
+body.theme-teenage #countdown,
+body.theme-teenage #emberness,
+body.theme-teenage #about,
+body.theme-teenage footer{
+  color:#382a45!important;border-color:rgba(105,75,119,.16)!important;
+  background:linear-gradient(145deg,#fbf6f1 0%,#f1e9ef 48%,#f8f1e9 100%)!important;
+}
+body.theme-teenage #buy h2,
+body.theme-teenage #countdown h2,
+body.theme-teenage #emberness h2,
+body.theme-teenage #about h2,
+body.theme-teenage .feature .title,
+body.theme-teenage .info h3,
+body.theme-teenage footer .closing,
+body.theme-teenage .sig{
+  color:#382746!important;-webkit-text-fill-color:#382746!important;background:none!important;text-shadow:none!important;filter:none!important
+}
+body.theme-teenage .eyebrow,
+body.theme-teenage .feature .meta,
+body.theme-teenage .author .role,
+body.theme-teenage .launch-date{color:#a34278!important;text-shadow:none!important}
+body.theme-teenage .buy-sub,
+body.theme-teenage .buy-note,
+body.theme-teenage .launch-copy,
+body.theme-teenage .cd-quote,
+body.theme-teenage .feature .subtitle,
+body.theme-teenage .feature p,
+body.theme-teenage .author p,
+body.theme-teenage .author blockquote,
+body.theme-teenage #philosophy p{color:#55465f!important;text-shadow:none!important}
+body.theme-teenage .launch-pill{color:#6a3e72!important;background:rgba(255,255,255,.72)!important;border-color:rgba(176,91,137,.35)!important;box-shadow:0 5px 18px rgba(90,55,98,.08)!important}
+body.theme-teenage .btn,
+body.theme-teenage .btn.ghost{
+  color:#fff!important;background:linear-gradient(110deg,#65427b,#a3457b)!important;border:1px solid #d8aec8!important;
+  box-shadow:0 8px 22px rgba(101,66,123,.18)!important
+}
+body.theme-teenage .btn:hover{filter:brightness(1.08)!important}
+body.theme-teenage .btn.ghost{background:transparent!important;color:#694675!important;border-color:#a77bab!important}
+body.theme-teenage .buy-card{
+  color:#392a48!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,230,240,.92))!important;
+  border:1px solid rgba(151,104,158,.3)!important;box-shadow:0 12px 30px rgba(69,47,80,.1),inset 0 0 20px rgba(255,255,255,.65)!important
+}
+body.theme-teenage .buy-card:hover{background:linear-gradient(145deg,#fff,#f3e2ed)!important;box-shadow:0 18px 38px rgba(69,47,80,.16)!important}
+body.theme-teenage .buy-store{color:#392a48!important;text-shadow:none!important}
+body.theme-teenage .buy-store small{color:#876a8d!important}
+body.theme-teenage .buy-logo{filter:none!important;max-height:54px;object-fit:contain}
+body.theme-teenage .buy-cta{background:linear-gradient(100deg,#65427b,#a3457b)!important;color:#fff!important}
+body.theme-teenage .social a{color:#5c3b6d!important;border-color:rgba(111,70,127,.4)!important;box-shadow:0 4px 14px rgba(69,47,80,.08)!important}
+body.theme-teenage .social a:hover{background:rgba(177,79,133,.1)!important}
+body.theme-teenage footer{box-shadow:0 -12px 36px rgba(69,47,80,.06)!important}
+body.theme-teenage footer .links a,
+body.theme-teenage footer .small,
+body.theme-teenage footer .small a{color:#5c4b65!important}
+body.theme-teenage .author blockquote{border-color:#b34d83!important;box-shadow:-6px 0 18px -10px rgba(179,77,131,.22)!important}
+body.theme-teenage .author blockquote cite{color:#a34278!important}
+body.theme-teenage .scroll-progress{background:rgba(92,59,109,.1)!important}
+body.theme-teenage .scroll-progress span{background:linear-gradient(90deg,#65427b,#b34d83,#d3a44c)!important;box-shadow:0 0 10px rgba(179,77,131,.2)!important}
+body.theme-teenage .foliage-decor{display:none!important}
+body.theme-teenage ::selection{background:#a3457b!important;color:#fff!important}
+@media(max-width:620px){
+  body.theme-teenage .hero-copy{padding:20px 16px!important;background:rgba(255,250,247,.82)!important}
+  body.theme-teenage .hero-home{background-position:center center!important}
+  body.theme-teenage .hero-backdrop{background:rgba(255,250,247,.38)!important}
+}
+</style>
+
+
+
+<style id="teenage-silver-library-theme">
+/* TEENAGE LESSONS — silver / graphite library atmosphere.
+   The supplied bright library image remains visible beneath a cinematic graphite veil. */
+body.theme-teenage{
+  --charcoal:#17191e;--warm-black:#101216;--ivory:#eef0f3;--beige:#c5c9d1;
+  --bronze:#777e89;--gold:#aeb5c0;--gold-hi:#f0f2f5;--gold-deep:#737b88;--grey:#9da4af;
+  background:#111318!important;color:#eef0f3!important;
+  background-image:radial-gradient(ellipse at 15% 8%,rgba(185,194,207,.12),transparent 34%),radial-gradient(ellipse at 88% 72%,rgba(111,122,140,.12),transparent 38%)!important;
+}
+/* Navbar: dark glass, silver wordmark and bright links. */
+body.theme-teenage .site-nav,body.theme-teenage .site-nav.scrolled{
+  background:linear-gradient(180deg,rgba(15,17,22,.96),rgba(26,29,36,.91))!important;
+  border-bottom:1px solid rgba(207,214,224,.22)!important;
+  box-shadow:0 10px 32px rgba(0,0,0,.34)!important;backdrop-filter:blur(15px)!important;
+}
+body.theme-teenage .brand-lockup span,body.theme-teenage .nav-links a,body.theme-teenage .site-nav a{
+  color:#eef0f3!important;text-shadow:0 2px 12px rgba(0,0,0,.72)!important;
+}
+body.theme-teenage .nav-links a:hover{color:#fff!important;text-shadow:0 0 15px rgba(224,231,240,.42)!important}
+body.theme-teenage .brand-lockup img,body.theme-teenage nav .logo img{filter:drop-shadow(0 2px 10px rgba(220,226,235,.32))!important}
+body.theme-teenage .brand-lockup i{background:linear-gradient(90deg,transparent,#aeb5c0,transparent)!important}
+body.theme-teenage .brand-lockup i:after{color:#e4e7ec!important}
+
+/* Hero: use the supplied library interior as the actual scene, toned down with graphite. */
+body.theme-teenage .hero-home{
+  color:#f0f2f5!important;
+  background:#171a20 url("teenage-library-bg.webp") center center/cover no-repeat!important;
+}
+body.theme-teenage .hero-backdrop{
+  z-index:0!important;inset:0!important;
+  background:
+    linear-gradient(90deg,rgba(13,15,20,.82) 0%,rgba(18,20,26,.68) 47%,rgba(15,17,22,.60) 100%),
+    linear-gradient(180deg,rgba(12,14,18,.38),rgba(12,14,18,.58))!important;
+}
+body.theme-teenage .hero-home:before{opacity:.13!important;background-image:radial-gradient(rgba(225,230,238,.42) .7px,transparent .9px)!important}
+body.theme-teenage .foliage-decor{display:none!important;opacity:0!important}
+body.theme-teenage .hero-copy{
+  color:#eef0f3!important;background:linear-gradient(145deg,rgba(26,29,36,.83),rgba(15,17,22,.78))!important;
+  border:1px solid rgba(205,213,224,.28)!important;border-radius:18px!important;
+  backdrop-filter:blur(12px)!important;box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07)!important;
+}
+body.theme-teenage .hero-eyebrow{color:#c5cbd5!important;text-shadow:0 1px 12px #000!important}
+body.theme-teenage .hero-copy h1,body.theme-teenage .hero-title{
+  color:#f2f3f6!important;-webkit-text-fill-color:#f2f3f6!important;background:none!important;
+  text-shadow:0 3px 24px rgba(0,0,0,.55)!important;filter:none!important;
+}
+body.theme-teenage .hero-subtitle{color:#cbd0d9!important;text-shadow:0 2px 12px #000!important}
+body.theme-teenage .hero-description{color:#e0e3e9!important;text-shadow:0 1px 9px rgba(0,0,0,.7)!important}
+body.theme-teenage .hero-ornament{color:#d4d9e1!important}
+body.theme-teenage .hero-ornament span{background:linear-gradient(90deg,transparent,#aeb5c0)!important}
+body.theme-teenage .hero-ornament span:last-child{background:linear-gradient(90deg,#aeb5c0,transparent)!important}
+body.theme-teenage .hero-ornament b{color:#e5e8ed!important}
+body.theme-teenage .hero-cta{
+  color:#17191e!important;background:linear-gradient(110deg,#aeb5c0,#edf0f4 48%,#929aa6)!important;
+  border:1px solid #f4f5f7!important;box-shadow:0 10px 28px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.8)!important;
+}
+body.theme-teenage .hero-cta:hover{filter:brightness(1.08)!important;box-shadow:0 14px 36px rgba(0,0,0,.4)!important}
+body.theme-teenage .book-glow{background:radial-gradient(ellipse,rgba(205,213,224,.32),rgba(112,122,138,.16) 48%,transparent 72%)!important}
+body.theme-teenage .book-pedestal{background:linear-gradient(180deg,#aeb4be,#626a76 48%,#303640)!important;box-shadow:0 24px 36px rgba(0,0,0,.46),inset 0 2px 4px rgba(255,255,255,.3)!important}
+body.theme-teenage .book-pedestal:before{background:linear-gradient(90deg,#737b87,#d9dde4 35%,#737b87 75%,#aeb5c0)!important}
+body.theme-teenage .hero-book-cover{filter:drop-shadow(18px 22px 22px rgba(0,0,0,.62))!important}
+body.theme-teenage .coming-soon-cover{background:linear-gradient(145deg,#343a45,#15181e)!important;color:#f0f2f5!important;border-color:#9ca5b2!important}
+body.theme-teenage .coming-soon-cover small,body.theme-teenage .coming-mark{color:#c4cad3!important}
+body.theme-teenage .carousel-arrow{color:#edf0f4!important;border-color:rgba(218,225,234,.55)!important;background:rgba(22,25,31,.72)!important}
+body.theme-teenage .carousel-arrow:hover{background:rgba(190,199,211,.2)!important;box-shadow:0 6px 18px rgba(0,0,0,.24)!important}
+body.theme-teenage .carousel-dot{background:rgba(225,230,238,.38)!important}
+body.theme-teenage .carousel-dot.active{background:#edf0f4!important}
+body.theme-teenage .carousel-count,body.theme-teenage .hero-visual-caption{color:#d0d5dd!important;text-shadow:0 1px 8px #000!important}
+body.theme-teenage .hero-scroll{border-color:rgba(224,230,238,.55)!important}
+body.theme-teenage .hero-scroll span{background:#e5e9ef!important}
+
+/* All supporting sections move to a coherent graphite / brushed-silver palette. */
+body.theme-teenage #buy,body.theme-teenage #countdown,body.theme-teenage #emberness,
+body.theme-teenage #about,body.theme-teenage footer,body.theme-teenage #philosophy{
+  color:#e9ecf1!important;border-color:rgba(190,199,211,.2)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(151,161,176,.13),transparent 58%),linear-gradient(155deg,#20242b 0%,#13161b 52%,#1b1f26 100%)!important;
+}
+body.theme-teenage #buy h2,body.theme-teenage #countdown h2,body.theme-teenage #emberness h2,
+body.theme-teenage #about h2,body.theme-teenage .feature .title,body.theme-teenage .info h3,
+body.theme-teenage footer .closing,body.theme-teenage .sig{
+  color:#edf0f4!important;-webkit-text-fill-color:#edf0f4!important;background:none!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.38)!important;filter:none!important;
+}
+body.theme-teenage .eyebrow,body.theme-teenage .feature .meta,body.theme-teenage .author .role,
+body.theme-teenage .launch-date{color:#c0c7d1!important;text-shadow:none!important}
+body.theme-teenage .buy-sub,body.theme-teenage .buy-note,body.theme-teenage .launch-copy,
+body.theme-teenage .cd-quote,body.theme-teenage .feature .subtitle,body.theme-teenage .feature p,
+body.theme-teenage .author p,body.theme-teenage .author blockquote,body.theme-teenage #philosophy p,
+body.theme-teenage #featuredDescription p{color:#d3d8e0!important;text-shadow:none!important}
+body.theme-teenage .launch-pill{color:#e7ebf0!important;background:rgba(190,199,211,.10)!important;border-color:rgba(205,214,225,.36)!important;box-shadow:0 5px 18px rgba(0,0,0,.18)!important}
+body.theme-teenage .btn,body.theme-teenage .btn.ghost{
+  color:#171a20!important;background:linear-gradient(110deg,#9da6b2,#e5e8ed 52%,#aab2bd)!important;
+  border:1px solid #e8ebf0!important;box-shadow:0 8px 22px rgba(0,0,0,.24)!important;
+}
+body.theme-teenage .btn:hover{filter:brightness(1.08)!important}
+body.theme-teenage .buy-card{
+  color:#20242b!important;background:linear-gradient(145deg,#eef0f3,#cbd0d8)!important;
+  border:1px solid rgba(245,247,250,.62)!important;box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.85)!important;
+}
+body.theme-teenage .buy-card:hover{background:linear-gradient(145deg,#fff,#d9dde4)!important;box-shadow:0 18px 40px rgba(0,0,0,.34)!important}
+body.theme-teenage .buy-store{color:#20242b!important;text-shadow:none!important}
+body.theme-teenage .buy-store small{color:#555e6a!important}
+body.theme-teenage .buy-logo{filter:none!important;max-height:54px;object-fit:contain}
+body.theme-teenage .buy-cta{background:linear-gradient(100deg,#303640,#171a20)!important;color:#f2f4f7!important}
+body.theme-teenage .buy-card:hover .buy-cta{background:#111318!important}
+body.theme-teenage .feature .cover img{box-shadow:0 30px 70px rgba(0,0,0,.48),0 0 0 1px rgba(213,220,230,.22)!important}
+body.theme-teenage .chapter{border-color:rgba(190,199,211,.2)!important}
+body.theme-teenage .chapter .name,body.theme-teenage .chapter .body p{color:#e2e6ec!important}
+body.theme-teenage .chapter .theme{color:#b7bfca!important}
+body.theme-teenage .chapter .num,body.theme-teenage .chapter .plus{color:#c4cbd5!important;text-shadow:none!important}
+body.theme-teenage .social a{color:#edf0f4!important;border-color:rgba(204,213,224,.46)!important;box-shadow:0 4px 14px rgba(0,0,0,.2)!important}
+body.theme-teenage .social a:hover{background:rgba(210,218,228,.12)!important}
+body.theme-teenage footer .links a,body.theme-teenage footer .small,body.theme-teenage footer .small a{color:#cbd1da!important}
+body.theme-teenage .author blockquote{border-color:#aeb7c3!important;box-shadow:-6px 0 18px -10px rgba(210,219,230,.35)!important}
+body.theme-teenage .author blockquote cite{color:#cbd2dc!important}
+body.theme-teenage .scroll-progress{background:rgba(220,226,235,.12)!important}
+body.theme-teenage .scroll-progress span{background:linear-gradient(90deg,#687382,#d9dee6,#8993a1)!important;box-shadow:0 0 10px rgba(207,216,228,.25)!important}
+body.theme-teenage .ember-announcement{background:rgba(22,25,31,.88)!important;color:#e9edf2!important;border-color:rgba(205,214,225,.32)!important;box-shadow:0 8px 25px rgba(0,0,0,.3)!important}
+body.theme-teenage .ember-announcement strong,body.theme-teenage .ember-announcement a{color:#f2f4f7!important}
+body.theme-teenage .live-dot{background:#c4ccd7!important;box-shadow:0 0 0 4px rgba(196,204,215,.12)!important}
+body.theme-teenage ::selection{background:#8792a1!important;color:#101216!important}
+@media(max-width:620px){
+  body.theme-teenage .hero-copy{background:rgba(20,23,29,.86)!important;border-color:rgba(210,218,228,.32)!important}
+  body.theme-teenage .hero-home{background-position:center center!important}
+  body.theme-teenage .hero-backdrop{background:linear-gradient(180deg,rgba(13,15,20,.68),rgba(13,15,20,.78))!important}
+}
+</style>
+
 </head>
 <body class="theme-ember">
 <canvas id="christmasSnow" aria-hidden="true"></canvas>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
-<canvas id="celebration" aria-hidden="true"></canvas>
 
-<nav>
-  <a class="logo" href="#top"><img src="ib-logo.png" alt="Verses of Beingg"></a>
-  <ul>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="nav-spacer"></div>
+  <a class="brand-lockup" href="#top" aria-label="Verses of Beingg home">
+    <img src="ib-logo.png" alt="IB monogram">
+    <span>VERSES OF BEINGG</span>
+    <i aria-hidden="true"></i>
+  </a>
+  <ul class="nav-links">
     <li><a href="#top">Home</a></li>
-    <li><a href="#collection">Collection</a></li>
+    <li><a href="#collection">Books</a></li>
     <li><a href="#buy">Buy Now</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="dust" id="dust"></div>
-  <img class="mark" src="ib-logo.png" alt="IB monogram">
-  <h1>Verses of Beingg</h1>
-  <p class="tag">Where words meet the essence of being.</p>
-  <span class="launch-pill" style="margin-top:22px">NOW LIVE · 25 DECEMBER 2026</span>
-  <a class="btn hero-buy" id="heroBuy" href="#buy">Buy EMBERNESS</a>
-  <a class="scroll" href="#collection" aria-label="Scroll down"></a>
-</header>
-
-<!-- Collection / bookshelf -->
-<section id="collection">
-  <div class="reveal" style="text-align:center">
-    <div class="eyebrow">Collection</div>
-    <h2>An Exclusive Gallery of Literary Artefacts</h2>
+<header class="hero-home" id="top">
+  <div class="hero-backdrop"></div>
+  <img class="foliage-decor" src="foliage-corners.png" alt="" aria-hidden="true">
+  <div class="ember-announcement" id="emberAnnouncement" role="status">
+    <span class="live-dot"></span>
+    <span><strong>EMBERNESS IS LIVE</strong><span class="announcement-divider">·</span> A new beginning is waiting</span>
+    <a href="#buy" id="emberAnnouncementLink">Discover the book</a>
+    <button type="button" id="closeAnnouncement" aria-label="Dismiss announcement">×</button>
   </div>
-  <div class="scene">
-    <div class="stage" id="stage" tabindex="0" aria-label="Book gallery. Use left and right arrow keys to browse.">
-      <div class="spot" id="spot"></div>
-      <div class="carousel" id="carousel"></div>
+
+  <div class="hero-brand-spacer" aria-hidden="true"></div>
+  <div class="hero-layout" id="collection">
+    <div class="hero-copy" id="heroCopy" aria-live="polite">
+      <div class="hero-eyebrow" id="heroEyebrow">A NEW RELEASE</div>
+      <h1 id="heroTitle">EMBERNESS</h1>
+      <div class="hero-subtitle" id="heroSubtitle">What Remains When Everything Changes.</div>
+      <div class="hero-ornament"><span></span><b>✦</b><span></span></div>
+      <p class="hero-description" id="heroDescription">Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
+      <a class="hero-cta" id="heroCta" href="#buy">BUY NOW <span>→</span></a>
+    </div>
+
+    <div class="hero-visual" aria-label="Featured book carousel">
+      <div class="book-stage" id="bookStage">
+        <div class="book-glow"></div>
+        <div class="book-pedestal"></div>
+        <img class="hero-book-cover" id="heroBookCover" src="emberness-cover.png" alt="EMBERNESS book cover">
+        <div class="coming-soon-cover" id="comingSoonCover" hidden>
+          <span class="coming-mark">✦</span>
+          <strong>YOURS<br>IN SECRET</strong>
+          <small>COMING SOON</small>
+        </div>
+      </div>
+      <div class="hero-carousel-controls">
+        <button type="button" class="carousel-arrow" id="heroPrev" aria-label="Previous book">←</button>
+        <div class="carousel-pagination" id="heroPagination" aria-label="Choose a book"></div>
+        <span class="carousel-count" id="heroCount">01 / 03</span>
+        <button type="button" class="carousel-arrow" id="heroNext" aria-label="Next book">→</button>
+      </div>
+      <div class="hero-visual-caption" id="heroVisualCaption">A SHORT STORY BY ISHA BHAMA</div>
     </div>
   </div>
-  <div class="controls">
-    <button class="arrow" id="prev" aria-label="Previous book">&#8592;</button>
-    <div class="progress" id="progress">01 / 01</div>
-    <button class="arrow" id="next" aria-label="Next book">&#8594;</button>
-  </div>
-  <div class="info" id="info"></div>
-</section>
+  <a class="hero-scroll" href="#buy" aria-label="Scroll to book details"><span></span></a>
+</header>
 
 <!-- Buy Now -->
 <section id="buy">
@@ -431,6 +1135,14 @@ body.theme-teenage #teenageStores{display:grid}
     <div class="buy-grid" id="teenageStores">
       <a class="buy-card" href="https://amzn.in/d/03JylmwQ" target="_blank" rel="noopener noreferrer">
         <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img" src="amazon-logo.png" alt="Amazon.in"></span>
+        <span class="buy-cta">Buy now &rarr;</span>
+      </a>
+      <a class="buy-card" href="https://www.flipkart.com/teenage-lessons/p/itm0bfeedce48efc" target="_blank" rel="noopener noreferrer">
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img" src="flipkart-logo.png" alt="Flipkart"></span>
+        <span class="buy-cta">Buy now &rarr;</span>
+      </a>
+      <a class="buy-card" href="https://notionpress.com/in/read/teenage-lessons/teenage-lessons?srsltid=AY6E9620vBUJAqtvh5EaPI1951gSqiBTUKg1dO1UzktGicaT1ZOouRoE" target="_blank" rel="noopener noreferrer">
+        <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img" src="np.png" alt="Notion Press"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
@@ -484,7 +1196,7 @@ body.theme-teenage #teenageStores{display:grid}
       <p>Isha Bhama is a contemporary writer drawn to the complexities of human existence, the contradictions within us, and the quiet transformations that shape who we become.</p>
       <p>Her debut philosophical literary work, <span class="gold-text">EMBERNESS: What Remains When Everything Changes</span>, brings together thirteen independent yet interconnected reflections on existence and the essence of being.</p>
       <blockquote>
-        &ldquo;I have always been drawn to the things that cannot easily be explained: the contradictions we carry, the moments that change us, and the parts of ourselves that remain unseen.&rdquo;
+        &ldquo;I was never made for cages, neither as a human nor as an author. I have always believed in leaving room for the unknown, both in life and in writing. There is so much more to discover, so many ideas to explore, and so many ways to tell a story.<br><br>After all, the most beautiful ideas often begin where our certainty ends.&rdquo;
         <cite>&mdash; Isha Bhama</cite>
       </blockquote>
       <a class="btn ghost" id="aboutBuy" href="#buy">Buy EMBERNESS</a>
@@ -507,337 +1219,217 @@ body.theme-teenage #teenageStores{display:grid}
 </footer>
 
 <script>
-/* ==== CONTENT CONFIG: edit here to add or unlock books ==== */
 const SITE = {
   books: [
     {
-      id: "emberness",
-      title: "EMBERNESS",
-      subtitle: "What Remains When Everything Changes.",
-      author: "Isha Bhama",
-      intro: "An introspective exploration of what it means to exist, to become, to lose, to change and to remain.",
-      cover: "emberness-cover.png",
-      status: "Now Available",
-      target: "#buy",
-      glow: "rgba(251,231,176,.3)"
+      id:"emberness", title:"EMBERNESS", lineTitle:"EMBERNESS",
+      subtitle:"What Remains When Everything Changes.", author:"Isha Bhama",
+      description:"Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.",
+      cover:"emberness-cover.png", status:"OUT NOW · 25 DECEMBER 2026",
+      purchaseUrl:"#buy", stores:"embernessStores", caption:"A PHILOSOPHICAL LITERARY WORK",
+      intro:"An introspective exploration of what it means to exist, to become, to lose, to change and to remain."
     },
     {
-      id: "teenage-lessons",
-      title: "TEENAGE LESSONS",
-      subtitle: "The Flash Period",
-      author: "Isha Bhama",
-      intro: "",
-      cover: "teenage-lessons.jpg",
-      status: "Now Available",
-      purchaseUrl: "https://amzn.in/d/03JylmwQ",
-      theme: "teenage",
-      target: "#buy",
-      glow: "rgba(255,255,255,.78)"
+      id:"teenage-lessons", title:"TEENAGE LESSONS", lineTitle:"TEENAGE<br>LESSONS",
+      subtitle:"The Flash Period", author:"Isha Bhama",
+      description:"A Christian reflection on the noise, questions and quiet lessons of growing up.",
+      cover:"teenage-lessons.jpg", status:"NOW AVAILABLE",
+      purchaseUrl:"https://amzn.in/d/03JylmwQ", stores:"teenageStores", caption:"A SHORT STORY BY ISHA BHAMA",
+      intro:"A short story by Isha Bhama."
     },
     {
-      id: "yours-in-secret",
-      title: "YOURS IN SECRET",
-      subtitle: "",
-      author: "Isha Bhama",
-      intro: "A secret waiting to be discovered.",
-      cover: null,
-      status: "Coming Soon",
-      teaser: true,
-      target: "#collection",
-      glow: "rgba(217,183,122,.22)"
-    },
-    // Locked future slots: add { locked: true, label: "..." } entries to expand the gallery.
-    { id: "slot-3", title: "", locked: true, label: "A Story Yet to Unfold" },
-    { id: "slot-4", title: "", locked: true, label: "Coming in the Future" }
-  ],
-  chapters: [
-    ["The First Light","The Nature of Being"],
-    ["Reflections of the Unbecoming","The Many Selves We Become"],
-    ["A Whole Made of Opposites","The Human Contradiction"],
-    ["Where Moments Disappear","The Weight of Time"],
-    ["The Invisible Threads","The Architecture of Connection"],
-    ["The Art of Letting Go","The Nature of Loss and Release"],
-    ["The Silence Within","The Inner World of Consciousness"],
-    ["The Unwritten Self","Identity and Becoming"],
-    ["The Echoes We Carry","Memory and Experience"],
-    ["The Beautiful Uncertainty","The Nature of the Unknown"],
-    ["The Space Between","Absence and Presence"],
-    ["The Things That Remain","The Essence of Permanence"],
-    ["The Art of Being","Acceptance and Existence"]
+      id:"yours-in-secret", title:"YOURS IN SECRET", lineTitle:"YOURS IN<br>SECRET",
+      subtitle:"A secret waiting to be discovered.", author:"Isha Bhama",
+      description:"A new story is taking shape. Its time will come.",
+      cover:null, status:"COMING SOON", purchaseUrl:"#collection",
+      stores:null, caption:"A STORY YET TO BE REVEALED", intro:"A secret waiting to be discovered.", teaser:true
+    }
   ]
 };
 
-/* ==== Gold dust particles ==== */
-const dustEl = document.getElementById("dust");
-for (let i = 0; i < 28; i++){
-  const p = document.createElement("i");
-  const s = 2 + Math.random() * 4;
-  p.style.cssText = `left:${Math.random()*100}%;--s:${s}px;--d:${10 + Math.random()*12}s;--delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*120}px`;
-  dustEl.appendChild(p);
-}
-
-
-/* ==== Bookshelf carousel ==== */
 const books = SITE.books;
-let index = 0;
-const carousel = document.getElementById("carousel");
-const info = document.getElementById("info");
-const progress = document.getElementById("progress");
-const spot = document.getElementById("spot");
+let activeIndex = 0; // EMBERNESS is the primary publication and opens first.
+const $ = id => document.getElementById(id);
+const heroTitle = $("heroTitle");
+const heroCover = $("heroBookCover");
+const comingCover = $("comingSoonCover");
+const heroCta = $("heroCta");
+const pagination = $("heroPagination");
 
-books.forEach((b, i) => {
-  const slot = document.createElement("div");
-  slot.className = "slot" + (b.locked ? " locked" : "");
-  slot.dataset.i = i;
-  if (b.locked){
-    slot.innerHTML = `<div class="book"><div class="front"><div class="face">
-      <div class="lock">&#128274;</div><small>${b.label}</small></div></div></div>`;
-  } else if (b.cover){
-    slot.innerHTML = `<div class="book"><div class="spine"></div><div class="front">
-      <img src="${b.cover}" alt="${b.title} cover"></div></div>`;
-  } else {
-    slot.innerHTML = `<div class="book"><div class="spine"></div><div class="front"><div class="face">
-      <span class="tag">Coming Soon</span>
-      <h4>${b.title}</h4><small>Coming Soon</small></div></div></div>`;
-  }
-  slot.addEventListener("click", () => {
-    if (i !== index) go(i);
-    else if (!b.locked && b.target) document.querySelector(b.target)?.scrollIntoView({behavior:"smooth"});
+function renderPagination(){
+  pagination.innerHTML = "";
+  books.forEach((book,i)=>{
+    const dot = document.createElement("button");
+    dot.className = "carousel-dot" + (i===activeIndex ? " active" : "");
+    dot.type = "button";
+    dot.setAttribute("aria-label",`Show ${book.title}`);
+    dot.setAttribute("aria-current",i===activeIndex ? "true" : "false");
+    dot.addEventListener("click",()=>showBook(i));
+    pagination.appendChild(dot);
   });
-  carousel.appendChild(slot);
-});
+}
 
-function renderInfo(){
-  const b = books[index];
-  if (b.locked){
-    info.innerHTML = `<div class="eyebrow">Locked</div><h3>${b.label}</h3>
-      <p class="intro">This publication has not yet been revealed.</p>`;
-  } else {
-    info.innerHTML = `<div class="eyebrow">${b.status}</div><h3>${b.title}</h3>
-      ${b.subtitle ? `<div class="sub">${b.subtitle}</div>` : ""}
-      <div class="author">${b.author}</div>
-      ${b.intro ? `<p class="intro">${b.intro}</p>` : ""}
-      <a class="btn" href="${b.purchaseUrl || b.target}" ${b.purchaseUrl ? 'target="_blank" rel="noopener noreferrer"' : ''}>${b.teaser ? "Explore Book" : "Buy Now"}</a>`;
+function setExternalLink(el,url){
+  el.href=url;
+  if(/^https?:/i.test(url)){
+    el.target="_blank"; el.rel="noopener noreferrer";
+  }else{
+    el.removeAttribute("target"); el.removeAttribute("rel");
   }
-  progress.textContent = `${String(index+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
-  spot.style.background = `radial-gradient(circle, ${b.glow || "rgba(251,231,176,.22)"}, transparent 62%)`;
 }
 
-function layout(){
-  const n = books.length;
-  document.querySelectorAll(".slot").forEach((el, i) => {
-    el.classList.remove("active","near","far");
-    const offset = ((i - index) % n + n + n/2) % n - n/2; // shortest signed offset
-    el.style.setProperty("--x", (offset * 150) + "px");
-    el.style.setProperty("--ry", (offset * -8) + "deg");
-    el.style.transform = "";
-    if (offset === 0){ el.classList.add("active"); el.style.zIndex = 5; }
-    else if (Math.abs(offset) === 1){ el.classList.add("near"); el.style.zIndex = 2; }
-    else { el.classList.add("far"); el.style.zIndex = 1; }
-  });
-  renderInfo();
-}
+function renderBook(){
+  const book=books[activeIndex];
+  // Each published title gets its own palette; the publisher logo and navigation stay high-contrast.
+  document.body.classList.toggle("theme-teenage", book.id==="teenage-lessons");
+  document.body.classList.toggle("theme-ember", book.id!=="teenage-lessons");
+  heroTitle.innerHTML=book.lineTitle;
+  $("heroEyebrow").textContent=book.id==="emberness" ? "A NEW RELEASE" : book.id==="teenage-lessons" ? "A NEW RELEASE" : "COMING SOON";
+  $("heroSubtitle").textContent=book.subtitle;
+  $("heroDescription").textContent=book.description;
+  $("heroVisualCaption").textContent=book.caption;
+  $("heroCount").textContent=`${String(activeIndex+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
 
-function updatePublicationTheme(){
-  const b = books[index];
-  document.body.classList.toggle("theme-teenage", b.theme === "teenage");
-  document.body.classList.toggle("theme-ember", b.theme !== "teenage");
-
-  const isTeenage = b.id === "teenage-lessons";
-  const isEmberness = b.id === "emberness";
-  const displayBook = isTeenage ? b : SITE.books.find(book => book.id === "emberness");
-  document.getElementById("heroBuy").textContent = isTeenage ? "Buy TEENAGE LESSONS" : "Buy EMBERNESS";
-  document.getElementById("heroBuy").href = isTeenage ? b.purchaseUrl : "#buy";
-  if (isTeenage) { document.getElementById("heroBuy").setAttribute("target", "_blank"); document.getElementById("heroBuy").setAttribute("rel", "noopener noreferrer"); }
-  else { document.getElementById("heroBuy").removeAttribute("target"); document.getElementById("heroBuy").removeAttribute("rel"); }
-
-  document.getElementById("buyHeading").textContent = isTeenage ? "Get Your Copy of TEENAGE LESSONS" : "Get Your Copy of EMBERNESS";
-  document.getElementById("buySubtitle").textContent = isTeenage ? "The Flash Period · A short story by Isha Bhama." : "What Remains When Everything Changes. Available now in print and ebook.";
-  document.getElementById("buyNote").textContent = isTeenage ? "Available to buy on Amazon." : "Also available in print and ebook through the retailers above.";
-
-  document.getElementById("launchHeadline").textContent = isTeenage ? "TEENAGE LESSONS IS HERE." : "EMBERNESS IS HERE.";
-  document.getElementById("launchCopy").textContent = isTeenage ? "A new story. A different season of becoming." : "A new beginning. A story that is now yours to discover.";
-  document.getElementById("launchQuote").textContent = isTeenage ? "The Flash Period" : "“What remains when everything changes?”";
-
-  document.getElementById("featuredCover").src = isTeenage ? "teenage-lessons.jpg" : "emberness-cover.png";
-  document.getElementById("featuredCover").alt = isTeenage ? "TEENAGE LESSONS book cover" : "EMBERNESS book cover";
-  document.getElementById("featuredTitle").textContent = displayBook.title;
-  document.getElementById("featuredSubtitle").textContent = displayBook.subtitle || "";
-  document.getElementById("featuredMeta").textContent = isTeenage ? "A Short Story by Isha Bhama" : "Isha Bhama";
-  document.getElementById("featuredStatus").textContent = isTeenage ? "NOW AVAILABLE" : "OUT NOW · 25 DECEMBER 2026";
-  document.getElementById("featuredDescription").innerHTML = isTeenage ? "" : `
-    <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
-    <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
-    <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>`;
-  document.getElementById("featuredBuy").textContent = isTeenage ? "Buy on Amazon" : "Buy Now";
-  document.getElementById("featuredBuy").href = isTeenage ? b.purchaseUrl : "#buy";
-  if (isTeenage) { document.getElementById("featuredBuy").setAttribute("target", "_blank"); document.getElementById("featuredBuy").setAttribute("rel", "noopener noreferrer"); }
-  else { document.getElementById("featuredBuy").removeAttribute("target"); document.getElementById("featuredBuy").removeAttribute("rel"); }
-  document.getElementById("aboutBuy").textContent = isTeenage ? "Buy TEENAGE LESSONS" : "Buy EMBERNESS";
-  document.getElementById("aboutBuy").href = isTeenage ? b.purchaseUrl : "#buy";
-  if (isTeenage) { document.getElementById("aboutBuy").setAttribute("target", "_blank"); document.getElementById("aboutBuy").setAttribute("rel", "noopener noreferrer"); }
-  else { document.getElementById("aboutBuy").removeAttribute("target"); document.getElementById("aboutBuy").removeAttribute("rel"); }
-}
-
-function go(i){
-  const n = books.length;
-  index = (i % n + n) % n;
-  layout();
-  updatePublicationTheme();
-}
-
-document.getElementById("next").addEventListener("click", () => go(index+1));
-document.getElementById("prev").addEventListener("click", () => go(index-1));
-document.getElementById("stage").addEventListener("keydown", e => {
-  if (e.key === "ArrowRight") go(index+1);
-  if (e.key === "ArrowLeft") go(index-1);
-});
-document.addEventListener("keydown", e => {
-  if (e.target.closest("input,textarea")) return;
-  if (e.key === "ArrowRight") go(index+1);
-  if (e.key === "ArrowLeft") go(index-1);
-});
-
-/* Swipe / drag */
-let startX = null;
-const stage = document.getElementById("stage");
-stage.addEventListener("pointerdown", e => { startX = e.clientX; });
-stage.addEventListener("pointerup", e => {
-  if (startX === null) return;
-  const dx = e.clientX - startX; startX = null;
-  if (Math.abs(dx) > 50) go(dx < 0 ? index+1 : index-1);
-});
-
-/* Cursor-responsive spotlight */
-stage.addEventListener("pointermove", e => {
-  const r = stage.getBoundingClientRect();
-  spot.style.left = ((e.clientX - r.left) / r.width * 100) + "%";
-});
-
-layout();
-updatePublicationTheme();
-
-/* Reveal on scroll: stagger related elements for a calm, cinematic entrance. */
-const revealTargets = document.querySelectorAll(".reveal, .buy-card, .chapter, #countdown > *, footer .closing, footer .links, footer .small");
-revealTargets.forEach((el, i) => {
-  if (!el.classList.contains("reveal")) el.classList.add("reveal");
-  if (i % 3 === 1) el.classList.add("from-left");
-  if (i % 3 === 2) el.classList.add("from-right");
-  el.style.transitionDelay = `${Math.min((i % 4) * 90, 270)}ms`;
-});
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: .12, rootMargin: "0px 0px -35px 0px" });
-  revealTargets.forEach(el => io.observe(el));
-} else revealTargets.forEach(el => el.classList.add("in"));
-
-/* Sticky navigation + slim reading progress indicator. */
-const nav = document.querySelector("nav");
-const progressBar = document.getElementById("scrollProgressBar");
-let scrollTicking = false;
-function updateScrollUI(){
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progressValue = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  progressBar.style.transform = `scaleX(${progressValue})`;
-  nav.classList.toggle("scrolled", window.scrollY > 36);
-  scrollTicking = false;
-}
-window.addEventListener("scroll", () => {
-  if (!scrollTicking){ requestAnimationFrame(updateScrollUI); scrollTicking = true; }
-}, { passive:true });
-updateScrollUI();
-
-/* One tasteful launch confetti burst. Canvas keeps it lightweight and click-through. */
-(function launchConfetti(){
-  const canvas = document.getElementById("celebration");
-  const ctx = canvas.getContext("2d");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !ctx) return;
-  let width = 0, height = 0, raf = 0;
-  const palette = ["#fbe7b0", "#d9b77a", "#a9803f", "#fff5dc", "#cbb99c"];
-  const particles = [];
-  function resize(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth; height = window.innerHeight;
-    canvas.width = Math.round(width*dpr); canvas.height = Math.round(height*dpr);
-    canvas.style.width = width+"px"; canvas.style.height = height+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(book.cover){
+    comingCover.hidden=true;
+    heroCover.hidden=false;
+    heroCover.classList.add("is-changing");
+    window.setTimeout(()=>{
+      heroCover.src=book.cover;
+      heroCover.alt=`${book.title} book cover`;
+      heroCover.onload=()=>heroCover.classList.remove("is-changing");
+      if(heroCover.complete) heroCover.classList.remove("is-changing");
+    },120);
+  }else{
+    heroCover.hidden=true;
+    comingCover.hidden=false;
+    comingCover.querySelector("strong").innerHTML=book.lineTitle;
   }
-  function burst(originX, originY, amount){
-    for(let i=0;i<amount;i++){
-      const angle = Math.random()*Math.PI*2;
-      const speed = 2.2 + Math.random()*6.2;
-      particles.push({x:originX,y:originY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-2.5,
-        gravity:.075+Math.random()*.055,drag:.986,rotation:Math.random()*Math.PI,
-        spin:(Math.random()-.5)*.22,size:3+Math.random()*5,life:100+Math.random()*55,
-        maxLife:155,color:palette[Math.floor(Math.random()*palette.length)],shape:Math.random()>.35?"rect":"circle"});
-    }
+
+  heroCta.textContent=book.teaser ? "COMING SOON" : "BUY NOW";
+  heroCta.querySelector("span")?.remove();
+  if(!book.teaser){
+    heroCta.insertAdjacentHTML("beforeend"," <span>→</span>");
+    setExternalLink(heroCta,book.purchaseUrl);
+    heroCta.style.opacity="1"; heroCta.style.pointerEvents="auto";
+  }else{
+    heroCta.href="#buy"; heroCta.removeAttribute("target"); heroCta.removeAttribute("rel");
   }
-  function frame(){
-    ctx.clearRect(0,0,width,height);
-    for(let i=particles.length-1;i>=0;i--){
-      const p=particles[i]; p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.spin;p.life--;
-      const alpha=Math.max(0,Math.min(1,p.life/34));
-      ctx.save();ctx.globalAlpha=alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rotation);ctx.fillStyle=p.color;
-      if(p.shape==="rect")ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.8);
-      else{ctx.beginPath();ctx.arc(0,0,p.size/2,0,Math.PI*2);ctx.fill();}
-      ctx.restore();
-      if(p.life<=0 || p.y>height+30)particles.splice(i,1);
-    }
-    if(particles.length){raf=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,width,height);cancelAnimationFrame(raf);}
-  }
-  resize();window.addEventListener("resize",resize,{passive:true});
-  window.addEventListener("load",()=>{
-    burst(width*.22,height*.18,75);burst(width*.78,height*.2,75);burst(width*.5,height*.08,55);
-    if(!raf)frame();
-  },{once:true});
-})();
 
-/* Safety net for browsers that delay intersection callbacks. */
-setTimeout(() => revealTargets.forEach(el => el.classList.add("in")), 4500);
+  // Purchase section switches retailer cards without switching the site's burgundy identity.
+  $("embernessStores").hidden=book.stores!=="embernessStores";
+  $("teenageStores").hidden=book.stores!=="teenageStores";
+  $("buyHeading").textContent=book.teaser ? "Discover What's Coming" : `Get Your Copy of ${book.title}`;
+  $("buySubtitle").textContent=book.id==="emberness"
+    ? "What Remains When Everything Changes. Available now in print and ebook."
+    : book.id==="teenage-lessons" ? "The Flash Period · A short story by Isha Bhama."
+    : "A new publication is on its way.";
+  $("buyNote").textContent=book.id==="emberness"
+    ? "Also available in print and ebook through the retailers above."
+    : book.id==="teenage-lessons" ? "Available on Amazon, Flipkart and Notion Press."
+    : "Stay tuned for the reveal.";
 
-/* ===== Christmas snowfall: only 25–26 December in India (IST) ===== */
-(function subtleChristmasSnow(){
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone:"Asia/Kolkata", day:"2-digit", month:"2-digit"
-  }).formatToParts(new Date());
-  const day = parts.find(p => p.type === "day")?.value;
-  const month = parts.find(p => p.type === "month")?.value;
-  if (month !== "12" || !["25","26"].includes(day)) return;
+  $("launchHeadline").textContent=book.teaser ? "A NEW STORY IS COMING." : `${book.title} IS HERE.`;
+  $("launchCopy").textContent=book.description;
+  $("launchQuote").textContent=book.subtitle || "A story yet to unfold.";
+  $("featuredCover").src=book.cover || "emberness-cover.png";
+  $("featuredCover").alt=`${book.title} book cover`;
+  $("featuredTitle").textContent=book.title;
+  $("featuredSubtitle").textContent=book.subtitle;
+  $("featuredMeta").textContent=book.id==="teenage-lessons" ? "A Short Story by Isha Bhama" : "Isha Bhama";
+  $("featuredStatus").textContent=book.status;
+  $("featuredDescription").innerHTML=book.id==="emberness"
+    ? `<p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
+       <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
+       <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>`
+    : `<p>${book.description}</p><p>${book.intro}</p>`;
+  $("featuredBuy").textContent=book.teaser ? "Explore the collection" : book.id==="teenage-lessons" ? "Buy on Amazon" : "Buy Now";
+  setExternalLink($("featuredBuy"),book.teaser ? "#collection" : book.purchaseUrl);
+  $("aboutBuy").textContent=book.teaser ? "Explore Books" : `Buy ${book.title}`;
+  setExternalLink($("aboutBuy"),book.teaser ? "#collection" : book.purchaseUrl);
 
-  const canvas = document.getElementById("christmasSnow");
-  const ctx = canvas?.getContext("2d");
-  if (!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.body.classList.add("christmas-day");
+  renderPagination();
+}
 
-  let width=0,height=0,flakes=[],raf=0,frame=0;
+function showBook(nextIndex){
+  activeIndex=(nextIndex+books.length)%books.length;
+  $("heroCopy").classList.remove("copy-refresh");
+  void $("heroCopy").offsetWidth;
+  $("heroCopy").classList.add("copy-refresh");
+  renderBook();
+}
+$("heroPrev").addEventListener("click",()=>showBook(activeIndex-1));
+$("heroNext").addEventListener("click",()=>showBook(activeIndex+1));
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea,button,a")) return;
+  if(e.key==="ArrowRight") showBook(activeIndex+1);
+  if(e.key==="ArrowLeft") showBook(activeIndex-1);
+});
+let pointerStart=null;
+$("bookStage").addEventListener("pointerdown",e=>{pointerStart=e.clientX;});
+$("bookStage").addEventListener("pointerup",e=>{
+  if(pointerStart===null)return;
+  const dx=e.clientX-pointerStart; pointerStart=null;
+  if(Math.abs(dx)>45) showBook(activeIndex+(dx<0?1:-1));
+});
+renderBook();
+
+$("closeAnnouncement").addEventListener("click",()=>{$("emberAnnouncement").classList.add("announcement-dismissed");});
+$("emberAnnouncementLink").addEventListener("click",()=>{
+  showBook(0);
+  $("buy").scrollIntoView({behavior:"smooth",block:"start"});
+});
+const nav=document.querySelector(".site-nav");
+let scrollBusy=false;
+function updateNav(){
+  nav.classList.toggle("scrolled",window.scrollY>24);
+  scrollBusy=false;
+}
+window.addEventListener("scroll",()=>{
+  if(!scrollBusy){requestAnimationFrame(updateNav);scrollBusy=true;}
+},{passive:true});
+updateNav();
+
+const revealTargets=document.querySelectorAll(".reveal,.buy-card,#countdown > *,footer .closing,footer .links,footer .small");
+if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}
+    });
+  },{threshold:.12});
+  revealTargets.forEach(el=>observer.observe(el));
+}else revealTargets.forEach(el=>el.classList.add("in"));
+
+/* Restrained winter snowfall only on 25–26 December, India Standard Time. */
+(function seasonalSnow(){
+  const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(date!=="2026-12-25" && date!=="2026-12-26") return;
+  const canvas=document.createElement("canvas");
+  canvas.className="seasonal-snow";
+  canvas.setAttribute("aria-hidden","true");
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext("2d");
+  if(!ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w=0,h=0,flakes=[];
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,2);
-    width=window.innerWidth;height=window.innerHeight;
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    canvas.style.width=width+"px";canvas.style.height=height+"px";
+    w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.min(24,Math.max(12,Math.floor(width/65)));
-    flakes=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*1.2,s:.22+Math.random()*.38,drift:(Math.random()-.5)*.18,phase:Math.random()*6.28}));
+    flakes=Array.from({length:22},()=>({x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.15,v:.25+Math.random()*.35,drift:(Math.random()-.5)*.22}));
   }
   function draw(){
-    ctx.clearRect(0,0,width,height);
-    for(const f of flakes){
-      f.y+=f.s;f.x+=f.drift+Math.sin(frame*.006+f.phase)*.08;
-      if(f.y>height+4){f.y=-4;f.x=Math.random()*width;}
-      if(f.x<-4)f.x=width+4;if(f.x>width+4)f.x=-4;
+    ctx.clearRect(0,0,w,h);
+    flakes.forEach(f=>{
+      f.y+=f.v;f.x+=f.drift;
+      if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}
+      if(f.x<0)f.x=w;if(f.x>w)f.x=0;
       ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx.fillStyle="rgba(255,255,255,.62)";ctx.fill();
-    }
-    frame++;raf=requestAnimationFrame(draw);
+      ctx.fillStyle="rgba(255,246,232,.28)";ctx.fill();
+    });
+    requestAnimationFrame(draw);
   }
-  resize();window.addEventListener("resize",resize,{passive:true});draw();
-  document.addEventListener("visibilitychange",()=>{
-    if(document.hidden){cancelAnimationFrame(raf);}else if(!document.hidden){draw();}
-  });
+  resize();addEventListener("resize",resize,{passive:true});draw();
 })();
-
 </script>
 </body>
 </html>
