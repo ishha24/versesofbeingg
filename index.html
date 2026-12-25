@@ -299,10 +299,33 @@ body[data-theme="silver"] .pop-word{-webkit-text-stroke-color:rgba(200,204,210,.
 body[data-theme="silver"] .pop-ring{border-color:rgba(200,204,210,.45)}
 body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(200,204,210,.2))}
 
+/* ===== Home popup with confetti ===== */
+.popup{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,4,3,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .6s}
+.popup.show{opacity:1}
+.popup[hidden]{display:none}
+.popup-card{position:relative;z-index:2;max-width:460px;width:calc(100% - 40px);margin:20px;padding:52px 36px 44px;text-align:center;border:1px solid rgba(251,231,176,.6);background:linear-gradient(160deg,rgba(251,231,176,.14),rgba(8,7,6,.94));box-shadow:0 0 60px rgba(217,183,122,.3),inset 0 0 26px rgba(217,183,122,.08);transform:scale(.94);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.popup.show .popup-card{transform:none}
+.popup h3{font-weight:400;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:.08em;margin:14px 0 12px}
+.popup p{color:var(--beige);margin-bottom:6px}
+.popup .btn{margin-top:22px}
+.popup-x{position:absolute;top:8px;right:14px;font-size:1.8rem;line-height:1;color:var(--gold-hi);padding:6px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body data-theme="dark">
+
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-label="EMBERNESS is here" hidden>
+  <div class="popup-card">
+    <button class="popup-x" id="popup-x" aria-label="Close">&times;</button>
+    <div class="eyebrow">NOW LIVE · 25 DECEMBER 2026</div>
+    <h3 class="gold-text">EMBERNESS IS HERE.</h3>
+    <p>A new beginning. A story that is now yours to discover.</p>
+    <a class="btn" id="popup-buy" href="#buy">Buy Now</a>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <nav>
   <a class="logo" href="#top"><img id="nav-logo" src="ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')"></a>
@@ -356,11 +379,11 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-amazon" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.jpg" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.png" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-flipkart" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.jpg" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.png" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
@@ -474,7 +497,7 @@ const SITE = {
       subtitle: "The Flash Period",
       author: "Isha Bhama",
       intro: "A short story by Isha Bhama.",
-      cover: "teenage-lessons-cover.webp",
+      cover: "teenage-lessons-cover.png",
       status: "Now Available",
       target: "#buy",
       glow: "rgba(200,204,210,.3)",
@@ -553,7 +576,7 @@ const FEATURED = {
     btn: null
   },
   "teenage-lessons": {
-    cover: "teenage-lessons-cover.webp",
+    cover: "teenage-lessons-cover.png",
     eyebrow: "Featured Publication",
     title: "TEENAGE LESSONS",
     subtitle: "The Flash Period",
@@ -807,6 +830,80 @@ window.addEventListener("resize", fit);
 fit();
 requestAnimationFrame(drawFrame);
 setTimeout(() => hint.classList.add("gone"), 7000);
+
+/* ==== Home popup with gold confetti (once per visit) ==== */
+const popup = document.getElementById("popup");
+const confettiCv = document.getElementById("confetti");
+const cctx = confettiCv.getContext("2d");
+const CONFETTI_COLORS = ["#fbe7b0", "#d9b77a", "#a9803f", "#f3ecdf", "#ffffff", "#c9ccd1"];
+let confetti = [];
+let confettiRunning = false;
+
+function sizeConfetti(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  confettiCv.width = window.innerWidth * d;
+  confettiCv.height = window.innerHeight * d;
+  cctx.setTransform(d, 0, 0, d, 0, 0);
+}
+function burst(){
+  sizeConfetti();
+  const cx = window.innerWidth / 2, cy = window.innerHeight * 0.35;
+  for (let i = 0; i < 180; i++){
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 4 + Math.random() * 9;
+    confetti.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4,
+      w: 6 + Math.random() * 6, h: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+      color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+      life: 0, max: 160 + Math.random() * 120
+    });
+  }
+  if (!confettiRunning){ confettiRunning = true; requestAnimationFrame(confettiFrame); }
+}
+function confettiFrame(){
+  cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  confetti.forEach(p => {
+    p.life++;
+    p.vx *= .99; p.vy = p.vy * .99 + .18;
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    const fade = Math.max(0, 1 - p.life / p.max);
+    cctx.save();
+    cctx.globalAlpha = fade;
+    cctx.translate(p.x, p.y);
+    cctx.rotate(p.rot);
+    cctx.fillStyle = p.color;
+    cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    cctx.restore();
+  });
+  confetti = confetti.filter(p => p.life < p.max && p.y < window.innerHeight + 40);
+  if (confetti.length) requestAnimationFrame(confettiFrame);
+  else { confettiRunning = false; cctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+}
+function openPopup(){
+  popup.hidden = false;
+  requestAnimationFrame(() => popup.classList.add("show"));
+  burst();
+}
+function closePopup(){
+  popup.classList.remove("show");
+  setTimeout(() => { popup.hidden = true; }, 600);
+}
+document.getElementById("popup-x").addEventListener("click", closePopup);
+document.getElementById("popup-buy").addEventListener("click", closePopup);
+popup.addEventListener("click", e => { if (e.target === popup) closePopup(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !popup.hidden) closePopup(); });
+window.addEventListener("resize", () => { if (confettiRunning) sizeConfetti(); });
+
+let popupSeen = false;
+try { popupSeen = sessionStorage.getItem("popupSeen") === "1"; } catch (e) {}
+if (!popupSeen){
+  setTimeout(() => {
+    openPopup();
+    try { sessionStorage.setItem("popupSeen", "1"); } catch (e) {}
+  }, 1500);
+}
 
 /* ==== Reveal on scroll ==== */
 const io = new IntersectionObserver(entries => {
