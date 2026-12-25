@@ -356,11 +356,11 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-amazon" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.jpg" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.png" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-flipkart" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.jpg" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.png" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
@@ -378,20 +378,18 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 </section>
 
 <section id="emberness">
-  <div class="feature">
-    <div class="cover reveal">
-      <img src="emberness-cover.png" alt="EMBERNESS book cover">
+  <div class="feature" id="feat-grid">
+    <div class="cover reveal" id="feat-cover-wrap">
+      <img id="feat-cover" src="emberness-cover.png" alt="Book cover">
     </div>
     <div class="reveal">
-      <div class="eyebrow">Featured Publication</div>
-      <h2 class="title" style="margin-top:14px">EMBERNESS</h2>
-      <div class="subtitle">What Remains When Everything Changes.</div>
-      <div class="meta">Isha Bhama</div>
-      <span class="launch-pill">OUT NOW · 25 DECEMBER 2026</span>
-      <p>Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.</p>
-      <p>EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.</p>
-      <p>It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain.</p>
-      <a class="btn" href="#buy">Buy Now</a>
+      <div class="eyebrow" id="feat-eyebrow">Featured Publication</div>
+      <h2 class="title" id="feat-title" style="margin-top:14px">EMBERNESS</h2>
+      <div class="subtitle" id="feat-sub"></div>
+      <div class="meta" id="feat-meta"></div>
+      <span class="launch-pill" id="feat-pill"></span>
+      <div id="feat-text"></div>
+      <a class="btn" id="feat-btn" href="#buy">Buy Now</a>
     </div>
   </div>
 </section>
@@ -468,7 +466,7 @@ const SITE = {
       teaser: true,
       target: "#collection",
       glow: "rgba(217,183,122,.3)",
-      theme: "light"   // this book switches the whole site to the white / gold / grey / black theme
+      theme: "dark"
     },
     {
       id: "teenage-lessons",
@@ -476,7 +474,7 @@ const SITE = {
       subtitle: "The Flash Period",
       author: "Isha Bhama",
       intro: "A short story by Isha Bhama.",
-      cover: "teenage-lessons-cover.webp",
+      cover: "teenage-lessons-cover.png",
       status: "Now Available",
       target: "#buy",
       glow: "rgba(200,204,210,.3)",
@@ -528,6 +526,61 @@ function setBuy(b){
   document.getElementById("buy-flipkart").href = k.flipkart;
 }
 
+/* Featured section content, keyed by book id. Books without an entry use EMBERNESS. */
+const FEATURED = {
+  "emberness": {
+    cover: "emberness-cover.png",
+    eyebrow: "Featured Publication",
+    title: "EMBERNESS",
+    subtitle: "What Remains When Everything Changes.",
+    meta: "Isha Bhama",
+    pill: "OUT NOW · 25 DECEMBER 2026",
+    paras: [
+      "Some things change us. Some things leave us. And some things remain, quietly becoming the essence of who we are.",
+      "EMBERNESS is a philosophical literary work exploring the essence of human existence, identity, consciousness, contradictions, time, transformation and the things that remain within us as life continuously changes.",
+      "It is not fiction and not a conventional self-help book. It is an introspective exploration of what it means to exist, to become, to lose, to change and to remain."
+    ],
+    btn: "Buy Now", href: "#buy"
+  },
+  "yours-in-secret": {
+    cover: null,
+    eyebrow: "Coming Soon",
+    title: "YOURS IN SECRET",
+    subtitle: "",
+    meta: "Isha Bhama",
+    pill: "COMING SOON",
+    paras: ["A secret waiting to be discovered."],
+    btn: null
+  },
+  "teenage-lessons": {
+    cover: "teenage-lessons-cover.png",
+    eyebrow: "Featured Publication",
+    title: "TEENAGE LESSONS",
+    subtitle: "The Flash Period",
+    meta: "Isha Bhama",
+    pill: "NOW AVAILABLE",
+    paras: ["A short story by Isha Bhama."],
+    btn: "Buy Now", href: "#buy"
+  }
+};
+function renderFeatured(b){
+  const f = FEATURED[b.id] || FEATURED["emberness"];
+  const hasCover = !!f.cover;
+  document.getElementById("feat-grid").style.gridTemplateColumns = hasCover ? "" : "1fr";
+  document.getElementById("feat-cover-wrap").style.display = hasCover ? "" : "none";
+  if (hasCover) document.getElementById("feat-cover").src = f.cover;
+  document.getElementById("feat-eyebrow").textContent = f.eyebrow;
+  document.getElementById("feat-title").textContent = f.title;
+  document.getElementById("feat-sub").textContent = f.subtitle;
+  document.getElementById("feat-sub").style.display = f.subtitle ? "" : "none";
+  document.getElementById("feat-meta").textContent = f.meta;
+  document.getElementById("feat-pill").textContent = f.pill;
+  document.getElementById("feat-text").innerHTML = f.paras.map(t => `<p>${t}</p>`).join("");
+  const btn = document.getElementById("feat-btn");
+  btn.style.display = f.btn ? "" : "none";
+  if (f.btn){ btn.textContent = f.btn; btn.href = f.href; }
+}
+
 /* ==== Theme: follows the active book. Logos swap with it. ==== */
 const navLogo = document.getElementById("nav-logo");
 const heroMark = document.getElementById("hero-mark");
@@ -544,8 +597,15 @@ function setTheme(theme, logo){
   const silverLogo = logo === "silver" || !light;
   // IB monogram: gold on the light theme, silver on dark and silver themes
   [navLogo, heroMark, footLogo].forEach(img => {
+    img.onerror = null;
     img.classList.remove("silvered");
-    img.src = silverLogo ? "ib-logo-silver.png" : "ib-logo.png";
+    if (silverLogo){
+      // silver file if present; otherwise the gold logo tinted silver
+      img.onerror = () => { img.onerror = null; img.src = "ib-logo.png"; img.classList.add("silvered"); };
+      img.src = "ib-logo-silver.png";
+    } else {
+      img.src = "ib-logo.png";
+    }
   });
   // Store logos: black versions on the light theme only
   document.querySelectorAll(".store-logo").forEach(img => {
@@ -607,6 +667,7 @@ function renderInfo(){
   progress.textContent = `${String(index+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
   spot.style.background = `radial-gradient(circle, ${b.glow || "rgba(217,183,122,.22)"}, transparent 62%)`;
   setBuy(b);
+  renderFeatured(b);
   setTheme(b.theme || "dark", b.logo);
 }
 
