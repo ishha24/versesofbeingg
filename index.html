@@ -171,8 +171,8 @@ section{position:relative;padding:120px 6vw}
 .author blockquote cite{display:block;margin-top:10px;font-size:.9rem;color:var(--gold-deep);font-style:normal}
 .portrait-stage{position:relative;width:100%;max-width:460px;aspect-ratio:5/6;margin:0 auto;perspective:1000px}
 .portrait-stage::before{content:"";position:absolute;left:50%;top:50%;width:92%;height:92%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(251,231,176,.22),transparent 65%);filter:blur(18px);z-index:0}
-.pop-word{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-weight:600;font-size:clamp(4.5rem,13vw,9rem);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(217,183,122,.6);text-shadow:0 0 30px rgba(217,183,122,.25);pointer-events:none;user-select:none}
-.pop-ring{position:absolute;inset:10% 8% 4% 12%;border:1px solid rgba(217,183,122,.45);border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 40px rgba(217,183,122,.2);z-index:0}
+.pop-word{display:none;position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:1;white-space:nowrap;font-weight:600;font-size:clamp(4.5rem,13vw,9rem);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(217,183,122,.6);text-shadow:0 0 30px rgba(217,183,122,.25);pointer-events:none;user-select:none}
+.pop-ring{display:none;position:absolute;inset:10% 8% 4% 12%;border:1px solid rgba(217,183,122,.45);border-radius:50%;transform:rotate(-8deg);box-shadow:0 0 40px rgba(217,183,122,.2);z-index:0}
 .pop-cut{position:absolute;left:50%;bottom:0;width:100%;height:auto;z-index:2;filter:grayscale(1) contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(217,183,122,.22));transform:translateX(-50%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 @media(max-width:860px){.author{grid-template-columns:1fr}}
 
@@ -356,11 +356,11 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-amazon" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.png" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.jpg" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
       <a class="buy-card" id="buy-flipkart" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
-        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.png" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
+        <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.jpg" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
     </div>
@@ -476,11 +476,12 @@ const SITE = {
       subtitle: "The Flash Period",
       author: "Isha Bhama",
       intro: "A short story by Isha Bhama.",
-      cover: "teenage-lessons-cover.png",
+      cover: "teenage-lessons-cover.webp",
       status: "Now Available",
       target: "#buy",
       glow: "rgba(200,204,210,.3)",
-      theme: "silver",   // this book switches the whole site to the silver theme
+      theme: "light",   // this book uses the white theme
+      logo: "silver",   // ...with the silver monogram
       buy: {
         title: "TEENAGE LESSONS",
         sub: "Teenage Lessons: The Flash Period. Available now in print and ebook.",
@@ -534,14 +535,17 @@ const footLogo = document.getElementById("foot-logo");
 document.querySelectorAll(".store-logo").forEach(img => {
   img.dataset.white = img.getAttribute("src");
 });
-function setTheme(theme){
-  if (document.body.dataset.theme === theme) return;
+function setTheme(theme, logo){
+  const key = theme + "|" + (logo || "");
+  if (document.body.dataset.key === key) return;
+  document.body.dataset.key = key;
   document.body.dataset.theme = theme;
   const light = theme === "light";
+  const silverLogo = logo === "silver" || !light;
   // IB monogram: gold on the light theme, silver on dark and silver themes
   [navLogo, heroMark, footLogo].forEach(img => {
     img.classList.remove("silvered");
-    img.src = light ? "ib-logo.png" : "ib-logo-silver.png";
+    img.src = silverLogo ? "ib-logo-silver.png" : "ib-logo.png";
   });
   // Store logos: black versions on the light theme only
   document.querySelectorAll(".store-logo").forEach(img => {
@@ -603,7 +607,7 @@ function renderInfo(){
   progress.textContent = `${String(index+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
   spot.style.background = `radial-gradient(circle, ${b.glow || "rgba(217,183,122,.22)"}, transparent 62%)`;
   setBuy(b);
-  setTheme(b.theme || "dark");
+  setTheme(b.theme || "dark", b.logo);
 }
 
 function layout(){
