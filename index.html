@@ -267,6 +267,38 @@ body[data-theme="light"] .buy-cta{color:var(--ivory);background:var(--ink)}
 body[data-theme="light"] .buy-card:hover .buy-cta{background:var(--gold-ink)}
 body[data-theme="light"] .buy-logo{filter:none}
 
+
+/* ===== Light theme: footer and doodle room follow the theme ===== */
+body[data-theme="light"] .doodle{background:var(--paper);border-top-color:rgba(169,128,63,.3)}
+body[data-theme="light"] footer{background:linear-gradient(180deg,#f3ecdf,#efe8d8);box-shadow:none;border-top-color:rgba(169,128,63,.3)}
+body[data-theme="light"] footer .closing{color:var(--gold-ink);text-shadow:none}
+body[data-theme="light"] footer .links a{color:var(--ink-soft)}
+body[data-theme="light"] footer .links a:hover{color:var(--gold-ink);text-shadow:none}
+body[data-theme="light"] footer .small{color:var(--ink-soft)}
+body[data-theme="light"] footer .small a{color:var(--gold-ink)}
+body[data-theme="light"] footer img{filter:none}
+body[data-theme="light"] .doodle-hint p{color:var(--ink-soft)}
+
+/* ===== Silver theme (Teenage Lessons): neutral greys with silver accents ===== */
+body[data-theme="silver"]{--gold:#d7d9dc;--gold-hi:#f4f5f7;--gold-deep:#9ea3aa;--gold-ink:#aeb3ba;--beige:#c9ccd1;--grey:#8a8f96;--ivory:#f2f2f2;--scene-ratio:16/9;--scene-bg:url("gallery-scene.jpg");--podium:79%;background:#0a0a0b;color:var(--ivory)}
+body[data-theme="silver"] #collection,
+body[data-theme="silver"] #buy,
+body[data-theme="silver"] #countdown,
+body[data-theme="silver"] #emberness,
+body[data-theme="silver"] #about,
+body[data-theme="silver"] .hero,
+body[data-theme="silver"] .doodle,
+body[data-theme="silver"] footer{background:radial-gradient(ellipse at 50% 30%,#1b1c1f,#0a0a0b 70%)}
+body[data-theme="silver"] #buy{border-color:rgba(200,204,210,.25)}
+body[data-theme="silver"] #about::before{background:radial-gradient(circle at 15% 30%,rgba(230,232,236,.07),transparent 40%)}
+body[data-theme="silver"] .buy-card{border-color:rgba(200,204,210,.55);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(8,8,9,.75));box-shadow:0 0 34px rgba(200,204,210,.18),inset 0 0 22px rgba(200,204,210,.06)}
+body[data-theme="silver"] .buy-store{color:var(--ivory);text-shadow:none}
+body[data-theme="silver"] .buy-cta{color:#0a0a0b;background:#d7d9dc}
+body[data-theme="silver"] .buy-card:hover .buy-cta{background:#fff}
+body[data-theme="silver"] .pop-word{-webkit-text-stroke-color:rgba(200,204,210,.6)}
+body[data-theme="silver"] .pop-ring{border-color:rgba(200,204,210,.45)}
+body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shadow(0 34px 36px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(200,204,210,.2))}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -316,18 +348,18 @@ body[data-theme="light"] .buy-logo{filter:none}
 <section id="buy">
   <div class="reveal">
     <div class="eyebrow">Buy Now</div>
-    <h2>Get Your Copy of EMBERNESS</h2>
-    <p class="buy-sub">What Remains When Everything Changes. Available now in print and ebook.</p>
+    <h2 id="buy-title">Get Your Copy of EMBERNESS</h2>
+    <p class="buy-sub" id="buy-sub">What Remains When Everything Changes. Available now in print and ebook.</p>
     <div class="buy-grid">
-      <a class="buy-card" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener">
+      <a class="buy-card" id="buy-notion" href="https://direct.notionpress.com/in/read/emberness" target="_blank" rel="noopener">
         <span class="buy-store"><small>Read &amp; Buy</small><img class="buy-logo buy-logo-img store-logo" src="np.png" data-black="notion-black.png" alt="Notion Press" onerror="this.onerror=null;this.src='np.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
-      <a class="buy-card" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
+      <a class="buy-card" id="buy-amazon" href="https://www.amazon.in/dp/B0HX4PZLGK?th=1" target="_blank" rel="noopener">
         <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="amazon-logo.png" data-black="amazon-black.png" alt="Amazon.in" onerror="this.onerror=null;this.src='amazon-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
-      <a class="buy-card" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
+      <a class="buy-card" id="buy-flipkart" href="https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti" target="_blank" rel="noopener">
         <span class="buy-store"><small>Available on</small><img class="buy-logo buy-logo-img store-logo" src="flipkart-logo.png" data-black="flipkart-black.png" alt="Flipkart" onerror="this.onerror=null;this.src='flipkart-logo.png'"></span>
         <span class="buy-cta">Buy now &rarr;</span>
       </a>
@@ -400,7 +432,7 @@ body[data-theme="light"] .buy-logo{filter:none}
 </section>
 
 <footer id="contact">
-  <img src="ib-logo-silver.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
+  <img id="foot-logo" src="ib-logo-silver.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
   <p class="closing">Where words meet the essence of being.</p>
   <div class="links">
     <a href="https://www.instagram.com/versesofbeingg">Instagram</a>
@@ -438,9 +470,28 @@ const SITE = {
       glow: "rgba(217,183,122,.3)",
       theme: "light"   // this book switches the whole site to the white / gold / grey / black theme
     },
+    {
+      id: "teenage-lessons",
+      title: "TEENAGE LESSONS",
+      subtitle: "The Flash Period",
+      author: "Isha Bhama",
+      intro: "A short story by Isha Bhama.",
+      cover: "teenage-lessons-cover.png",
+      status: "Now Available",
+      target: "#buy",
+      glow: "rgba(200,204,210,.3)",
+      theme: "silver",   // this book switches the whole site to the silver theme
+      buy: {
+        title: "TEENAGE LESSONS",
+        sub: "Teenage Lessons: The Flash Period. Available now in print and ebook.",
+        notion: "https://notionpress.com/in/read/teenage-lessons/teenage-lessons?srsltid=AY6E9620vBUJAqtvh5EaPI1951gSqiBTUKg1dO1UzktGicaT1ZOouRoE",
+        amazon: "https://www.amazon.in/Teenage-lessons-Period-Isha-Bhama/dp/1649513585",
+        flipkart: "https://www.flipkart.com/teenage-lessons/p/itm0bfeedce48efc"
+      }
+    },
     // Locked future slots: add { locked: true, label: "..." } entries to expand the gallery.
-    { id: "slot-3", title: "", locked: true, label: "A Story Yet to Unfold", theme: "dark" },
-    { id: "slot-4", title: "", locked: true, label: "Coming in the Future", theme: "dark" }
+    { id: "slot-4", title: "", locked: true, label: "A Story Yet to Unfold", theme: "dark" },
+    { id: "slot-5", title: "", locked: true, label: "Coming in the Future", theme: "dark" }
   ],
   chapters: [
     ["The First Light","The Nature of Being"],
@@ -459,27 +510,44 @@ const SITE = {
   ]
 };
 
+/* Buy links shown when the selected book has none of its own */
+const DEFAULT_BUY = {
+  title: "EMBERNESS",
+  sub: "What Remains When Everything Changes. Available now in print and ebook.",
+  notion: "https://direct.notionpress.com/in/read/emberness",
+  amazon: "https://www.amazon.in/dp/B0HX4PZLGK?th=1",
+  flipkart: "https://www.flipkart.com/emberness/p/itme1309124c61d1?pid=9798909696189&affid=editornoti"
+};
+function setBuy(b){
+  const k = b.buy || DEFAULT_BUY;
+  document.getElementById("buy-title").textContent = `Get Your Copy of ${k.title}`;
+  document.getElementById("buy-sub").textContent = k.sub;
+  document.getElementById("buy-notion").href = k.notion;
+  document.getElementById("buy-amazon").href = k.amazon;
+  document.getElementById("buy-flipkart").href = k.flipkart;
+}
+
 /* ==== Theme: follows the active book. Logos swap with it. ==== */
 const navLogo = document.getElementById("nav-logo");
 const heroMark = document.getElementById("hero-mark");
+const footLogo = document.getElementById("foot-logo");
+document.querySelectorAll(".store-logo").forEach(img => {
+  img.dataset.white = img.getAttribute("src");
+});
 function setTheme(theme){
   if (document.body.dataset.theme === theme) return;
   document.body.dataset.theme = theme;
   const light = theme === "light";
-  // IB monogram: silver on dark, original on light
-  [navLogo, heroMark].forEach(img => {
-    img.classList.toggle("silvered", !light);
+  // IB monogram: gold on the light theme, silver on dark and silver themes
+  [navLogo, heroMark, footLogo].forEach(img => {
+    img.classList.remove("silvered");
     img.src = light ? "ib-logo.png" : "ib-logo-silver.png";
   });
-  // Store logos: black versions on the light theme
+  // Store logos: black versions on the light theme only
   document.querySelectorAll(".store-logo").forEach(img => {
     img.src = light ? img.dataset.black : img.dataset.white;
   });
 }
-document.querySelectorAll(".store-logo").forEach(img => {
-  img.dataset.white = img.getAttribute("src");
-});
-navLogo.addEventListener("error", () => {});
 
 /* ==== Gold dust particles ==== */
 const dustEl = document.getElementById("dust");
@@ -534,6 +602,7 @@ function renderInfo(){
   }
   progress.textContent = `${String(index+1).padStart(2,"0")} / ${String(books.length).padStart(2,"0")}`;
   spot.style.background = `radial-gradient(circle, ${b.glow || "rgba(217,183,122,.22)"}, transparent 62%)`;
+  setBuy(b);
   setTheme(b.theme || "dark");
 }
 
@@ -638,8 +707,15 @@ const endStroke = () => { current = null; };
 cv.addEventListener("pointerup", endStroke);
 cv.addEventListener("pointercancel", endStroke);
 
+function inkPalette(){
+  const t = document.body.dataset.theme;
+  if (t === "light") return { core: "rgba(40,31,20,", glow: "rgba(140,107,67," };
+  if (t === "silver") return { core: "rgba(242,243,245,", glow: "rgba(160,165,172," };
+  return { core: "rgba(251,231,176,", glow: "rgba(217,183,122," };
+}
 function drawFrame(now){
   c.clearRect(0, 0, W, H);
+  const P = inkPalette();
   for (let s = strokes.length - 1; s >= 0; s--){
     const pts = strokes[s].pts;
     while (pts.length > 1 && now - pts[0].t > HOLD + FADE) pts.shift();
@@ -652,10 +728,10 @@ function drawFrame(now){
       c.moveTo(pts[i-1].x, pts[i-1].y);
       c.lineTo(pts[i].x, pts[i].y);
       c.lineCap = "round";
-      c.strokeStyle = `rgba(217,183,122,${a * .35})`;
+      c.strokeStyle = P.glow + (a * .35) + ")";
       c.lineWidth = 6;
       c.stroke();
-      c.strokeStyle = `rgba(251,231,176,${a})`;
+      c.strokeStyle = P.core + a + ")";
       c.lineWidth = 2.2;
       c.stroke();
     }
