@@ -305,7 +305,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 <body data-theme="dark">
 
 <nav>
-  <a class="logo" href="#top"><img id="nav-logo" src="ib-logo-silver.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')"></a>
+  <a class="logo" href="#top"><img id="nav-logo" src="ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')"></a>
   <ul>
     <li><a href="#top">Home</a></li>
     <li><a href="#collection">Collection</a></li>
@@ -318,7 +318,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 <header class="hero" id="top">
   <div class="glow"></div>
   <div class="dust" id="dust"></div>
-  <img id="hero-mark" class="mark" src="ib-logo-silver.png" alt="IB monogram" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
+  <img id="hero-mark" class="mark" src="ib-logo.png" alt="IB monogram" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
   <h1>Verses of Beingg</h1>
   <p class="tag">Where words meet the essence of being.</p>
   <span class="launch-pill" style="margin-top:22px">NOW LIVE · 25 DECEMBER 2026</span>
@@ -430,7 +430,7 @@ body[data-theme="silver"] .pop-cut{filter:grayscale(1) contrast(1.08) drop-shado
 </section>
 
 <footer id="contact">
-  <img id="foot-logo" src="ib-logo-silver.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
+  <img id="foot-logo" src="ib-logo.png" alt="Verses of Beingg" onerror="this.onerror=null;this.src='ib-logo.png';this.classList.add('silvered')">
   <p class="closing">Where words meet the essence of being.</p>
   <div class="links">
     <a href="https://www.instagram.com/versesofbeingg">Instagram</a>
@@ -594,7 +594,7 @@ function setTheme(theme, logo){
   document.body.dataset.key = key;
   document.body.dataset.theme = theme;
   const light = theme === "light";
-  const silverLogo = logo === "silver" || !light;
+  const silverLogo = logo === "silver";
   // IB monogram: gold on the light theme, silver on dark and silver themes
   [navLogo, heroMark, footLogo].forEach(img => {
     img.onerror = null;
